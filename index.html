@@ -183,7 +183,7 @@ const CH=[
     moon:{show:"moon",accept:["moon","the moon","moonlight"]},
     dog:{show:"the Chao family's dog",accept:["the chao familys dog","chao family dog","chao familys dog","the dog","dog","chaos dog","chao dog"],contains:"dog"}
   },
-  items:["window","dogphotos","family"],
+  items:["window","dog1","dog2","family"],
   hint:"Look to the window. Two photographs sit on the desk."},
 
  {n:2,day:'Chapter II',cn:'第二则',dark:true,
@@ -204,8 +204,8 @@ const CH=[
     ate:{show:"ate",accept:["ate","eat","ate them","devoured","consumed","ate it"]},
     eatpeople:{show:"eat people",accept:["eat people","eat men","eatpeople","eating people","eat human"]}
   },
-  items:["newspaper","books","family"],
-  hint:"A newspaper lies on the desk. The old histories on the shelves can be opened."},
+  items:["newspaper","history","herbs","poems","family"],
+  hint:"A newspaper lies on the desk. Some of the books on the shelves can be opened."},
 
  {n:4,day:'Chapter IV',cn:'第四则',dark:true,
   text:"At dinner a fish was set before me, its eyes white and hard, its mouth agape. I took a mouthful and could not tell its flesh from {amans}, and brought it all up. Later my brother led in old Mr. Ho to feel my pulse. \u201cRest quietly a few days,\u201d he said. Rest, and grow fat. Mr. Ho is no doctor but an {executioner} under another name, and as he left I heard him tell my brother, low, to be quick about it.",
@@ -223,15 +223,17 @@ const HOT={
   diary:[75,106,44,34],
   family:[5,116,18,22],
   window:[64,8,64,62],
-  dogphotos:[136,108,44,28],
+  dog1:[137,109,20,27],
+  dog2:[159,113,18,23],
   chao:[138,106,24,30],
   children:[165,112,22,24],
   newspaper:[22,106,46,32],
-  books:[4,6,54,90],       // left shelf; right shelf added below
+  history:[12,31,14,20],   // the three books that open (drawn by spine())
+  herbs:[37,53,14,20],
+  poems:[150,31,14,20],
   ho:[132,110,28,28],
   note:[163,115,24,20]
 };
-const BOOKS2=[134,6,54,90];
 
 /* ============ state ============ */
 let cur=0, phase='title', hover=null, mx=96, playing=false;
@@ -251,6 +253,8 @@ function shelf(x0,y0,w,h){
       const c=BOOK[rnd()*BOOK.length|0];R(bx,sy+20-bh,bw,bh,c);R(bx,sy+20-bh,bw,1,'rgba(255,255,255,.13)');
       if(rnd()<.3)R(bx,sy+20-bh+3,bw,1,'rgba(230,200,120,.35)');bx+=bw+(rnd()<.12?3:0)}
     R(x0+2,sy+20,w-4,2,'#3d2a1d')}}
+// a book that can be opened: wider than the rest, with a paper title slip
+function spine(k,c){const[x,y]=HOT[k];R(x+2,y+1,10,18,'#0d0a0e');R(x+3,y+2,8,17,c);R(x+3,y+2,1,17,'rgba(255,255,255,.25)');R(x+5,y+4,4,8,'#e3d8b8');R(x+6,y+5,2,1,'#4a3d2e');R(x+6,y+7,2,1,'#4a3d2e');R(x+6,y+9,2,1,'#4a3d2e');R(x+4,y+15,7,1,'#c9a24a');}
 function miniPhoto(x,y,w,h,face){
   R(x+1,y+h,w,2,'rgba(0,0,0,.45)');R(x,y,w,h,'#2b1d14');R(x+2,y+2,w-4,h-4,'#9a8e72');
   face(x+2,y+2,w-4,h-4);}
@@ -295,16 +299,17 @@ function draw(t){
   // family photo (permanent)
   miniPhoto(6,117,16,20,famFace);
   // chapter items
-  if(c.items.includes('dogphotos')){miniPhoto(138,110,18,24,dogFace);miniPhoto(160,114,16,20,dogFace);}
+  if(c.items.includes('dog1')){miniPhoto(138,110,18,24,dogFace);miniPhoto(160,114,16,20,dogFace);}
   if(c.items.includes('chao')){miniPhoto(140,108,22,28,manFace);}
   if(c.items.includes('children')){miniPhoto(166,114,18,22,kidsFace);}
+  if(c.items.includes('history')){spine('history','#a03a2a');spine('herbs','#4f7a5c');spine('poems','#4a5f8a');}
   if(c.items.includes('newspaper')){R(22,108,46,30,'#cdbf97');R(22,108,46,2,'#b4a67e');for(let i=0;i<7;i++)R(26,112+i*3,38,1,'#8a7c5a');R(26,110,20,1,'#3a3122');}
   if(c.items.includes('ho')){R(135,113,24,25,'rgba(0,0,0,.4)');R(134,112,24,24,'#d8cbaa');R(141,116,4,4,'#2a211a');R(139,120,8,10,'#4a3d2e');R(146,117,5,2,'#2a211a');R(150,114,3,4,'#2a211a');R(149,126,6,5,'#6b5c40');R(148,124,3,3,'#2a211a');R(137,131,18,1,'#6b5c40');}
   if(c.items.includes('note')){R(166,119,20,15,'rgba(0,0,0,.4)');R(165,117,20,15,'#e3d8b8');R(168,120,8,1,'#4a3d2e');R(168,123,12,1,'#4a3d2e');R(168,126,10,1,'#4a3d2e');R(180,127,3,3,'#9e2a1f');}
   // night veil + candle glow
   if(c.dark){g.fillStyle='rgba(4,4,12,.45)';g.fillRect(0,0,W,Hh);g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(46,108,2,46,108,64);gr.addColorStop(0,'rgba(150,90,30,.3)');gr.addColorStop(1,'rgba(150,90,30,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);g.globalCompositeOperation='source-over';}
   // hover highlight
-  if(hover&&playing){g.strokeStyle='rgba(255,236,190,.65)';g.lineWidth=1;const b=hover==='books'?[HOT.books,BOOKS2]:[HOT[hover]];b.forEach(([x,y,w,h])=>g.strokeRect(x+.5,y+.5,w-1,h-1));}
+  if(hover&&playing){g.strokeStyle='rgba(255,236,190,.65)';g.lineWidth=1;const[x,y,w,h]=HOT[hover];g.strokeRect(x+.5,y+.5,w-1,h-1);}
 }
 function loop(t){draw(t);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 
@@ -312,7 +317,7 @@ function loop(t){draw(t);requestAnimationFrame(loop)}requestAnimationFrame(loop)
 function activeItems(){return [...CH[cur].items,'diary'];}
 function toLogical(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*Hh];}
 function inRect(x,y,[bx,by,bw,bh]){return x>=bx&&x<bx+bw&&y>=by&&y<by+bh;}
-function hit(x,y){for(const k of activeItems()){if(k==='books'){if(inRect(x,y,HOT.books)||inRect(x,y,BOOKS2))return k;}else if(inRect(x,y,HOT[k]))return k;}return null;}
+function hit(x,y){for(const k of activeItems())if(inRect(x,y,HOT[k]))return k;return null;}
 cv.addEventListener('pointermove',e=>{if(!playing){cv.style.cursor='default';return;}const[x,y]=toLogical(e);mx=x;hover=hit(x,y);cv.style.cursor=hover?'pointer':'default';});
 cv.addEventListener('pointerleave',()=>{hover=null;mx=96;});
 cv.addEventListener('click',e=>{if(!playing)return;const[x,y]=toLogical(e);const k=hit(x,y);if(!k)return;if(k==='diary')openDiary();else openLook(k);});
@@ -337,11 +342,13 @@ function pix(w,h,label,paint){
 // blends a list of colours with a dither pattern; f gives 0 (first colour) to 1 (last)
 const ramp=(cols,f)=>(x,y)=>{const d=[[.1,.6],[.85,.35]][y&1][x&1];return cols[Math.max(0,Math.min(cols.length-1,Math.floor(f(x,y)*(cols.length-1)+d)))];};
 // 5-wide letters, only the ones the drawings use
-const GLYPH={R:[30,17,17,30,20,18,17],M:[17,27,21,21,17,17,17],H:[17,17,17,31,17,17,17],e:[0,0,14,17,31,16,14],s:[0,0,15,16,14,1,30],t:[8,8,30,8,8,9,6],q:[0,0,15,17,17,17,15,1,1],u:[0,0,17,17,17,19,13],i:[4,0,12,4,4,4,14],l:[12,4,4,4,4,4,14],y:[0,0,17,17,17,17,15,1,14],f:[6,9,8,30,8,8,8],o:[0,0,14,17,17,17,14],r:[0,0,22,25,16,16,16],a:[0,0,14,1,15,17,15],w:[0,0,17,17,21,21,10],d:[1,1,15,17,17,17,15],'.':[0,0,0,0,0,12,12]};
+const GLYPH={c:[0,0,14,17,16,17,14],h:[16,16,22,25,17,17,17],m:[0,0,26,21,21,21,21],g:[0,0,15,17,17,17,15,1,14],R:[30,17,17,30,20,18,17],M:[17,27,21,21,17,17,17],H:[17,17,17,31,17,17,17],e:[0,0,14,17,31,16,14],s:[0,0,15,16,14,1,30],t:[8,8,30,8,8,9,6],q:[0,0,15,17,17,17,15,1,1],u:[0,0,17,17,17,19,13],i:[4,0,12,4,4,4,14],l:[12,4,4,4,4,4,14],y:[0,0,17,17,17,17,15,1,14],f:[6,9,8,30,8,8,8],o:[0,0,14,17,17,17,14],r:[0,0,22,25,16,16,16],a:[0,0,14,1,15,17,15],w:[0,0,17,17,21,21,10],d:[1,1,15,17,17,17,15],'.':[0,0,0,0,0,12,12]};
 const INK='#140f0b';
 
-function photo(label,paint){return pix(96,96,label,P=>{
-  P.rect(0,0,96,96,'#3a2618');P.rect(0,0,96,2,'#6a4630');P.rect(0,0,2,96,'#5a3b27');P.rect(0,94,96,2,'#1d120b');P.rect(94,0,2,96,'#25170e');
+// a framed photo; cap, if given, is handwritten on a paper strip under the picture
+function photo(label,paint,cap){const h=cap?108:96;return pix(96,h,label+(cap?'. Written on the photo: '+cap:''),P=>{
+  P.rect(0,0,96,h,'#3a2618');P.rect(0,0,96,2,'#6a4630');P.rect(0,0,2,h,'#5a3b27');P.rect(0,h-2,96,2,'#1d120b');P.rect(94,0,2,h,'#25170e');
+  if(cap){P.rect(4,91,88,13,'#d8cbaa');P.rect(4,103,88,1,'#a99a74');P.text(cap,5,93,'#241b15');}
   P.rect(6,6,84,84,'#1a110b');P.clip=[8,8,80,80];
   P.rect(8,8,80,80,ramp(['#b3a683','#9a8e72','#857a5f','#655b46'],(x,y)=>Math.hypot(x-48,y-42)/62));
   paint(P);
@@ -361,7 +368,26 @@ function dogArt(){return photo('A dark dog staring sideways at you',P=>{
   P.rect(42,69,2,3,'#efe8d2');P.rect(53,69,2,3,'#efe8d2');
   [[39,62],[41,65],[57,62],[55,65]].forEach(([x,y])=>P.dot(x,y,'#3a2c1c'));
   stare(P,48,43,13,6,4);P.line(26,35,42,39,INK,2);P.line(70,35,54,39,INK,2);
-  P.rect(34,78,29,4,'#7a2419');P.rect(34,78,29,1,'#a03a2a');P.oval(48,83,2,2,'#c9a24a');});}
+  P.rect(34,78,29,4,'#7a2419');P.rect(34,78,29,1,'#a03a2a');P.oval(48,83,2,2,'#c9a24a');},'chao family dog');}
+// the second photo: the same dog further off, turning its head to look
+function dogTurnArt(){return photo('The same dog standing side-on in a lane, its head turned to stare at you',P=>{
+  const dark='#2e2216',fur=(cx,cy,r)=>ramp(['#7a6040','#5e4930','#453421',dark],(x,y)=>.35+(x-cx)/r*.2+(y-cy)/r*.35+((x*7+y*13)%11<2?.25:0));
+  P.rect(8,8,80,56,ramp(['#a39674','#8d8166','#75694f'],(x,y)=>(x-8)/90));
+  for(let y=16;y<64;y+=8){P.rect(8,y,80,1,'#7d7158');for(let x=12+(y%16?0:8);x<88;x+=16)P.rect(x,y-7,1,7,'#7d7158');}
+  P.rect(8,64,80,24,ramp(['#7a6d52','#64583f','#4a412f'],(x,y)=>(y-64)/24));P.rect(8,64,80,1,'#4a412f');
+  P.oval(54,82,31,3,'#3a3326');
+  P.line(76,50,84,40,dark,4);P.line(84,40,81,31,dark,3);
+  P.rect(45,60,5,20,dark);P.rect(66,60,5,20,dark);
+  P.oval(56,54,24,12,fur(50,50,26));
+  P.rect(37,58,6,23,'#453421');P.rect(73,56,6,25,'#453421');P.rect(35,79,8,3,'#5e4930');P.rect(71,79,8,3,'#5e4930');
+  P.poly([[24,44],[42,38],[52,60],[36,64]],fur(38,46,22));
+  P.poly([[19,34],[16,15],[31,25]],dark);P.poly([[21,29],[19,20],[27,25]],'#7a5a48');
+  P.poly([[43,34],[46,15],[31,25]],dark);P.poly([[41,29],[43,20],[35,25]],'#6a4a3a');
+  P.oval(31,37,14,12,fur(28,33,16));P.poly([[29,27],[33,27],[34,40],[28,40]],'#8a7350');
+  P.oval(31,46,8,6,ramp(['#a88f68','#8a7350','#6a5538'],(x,y)=>.3+(x-31)/22+(y-45)/18));
+  P.oval(31,43,3,2,INK);P.line(31,45,31,48,INK);P.line(26,49,36,49,INK);P.dot(25,48,INK);P.dot(37,48,INK);P.dot(28,50,'#efe8d2');P.dot(34,50,'#efe8d2');
+  stare(P,31,36,7,3,2);P.line(19,31,27,34,INK);P.line(43,31,35,34,INK);
+  P.line(29,55,45,52,'#7a2419',3);P.oval(35,57,1,1,'#c9a24a');},'chao family dog');}
 
 function chaoArt(){return photo('Old Mr. Chao glancing sideways at you',P=>{
   P.oval(48,99,40,28,ramp(['#40566b','#2f4152','#22303d','#18222c'],(x,y)=>.3+(x-40)/80+(y-80)/60));
@@ -478,12 +504,15 @@ function fishArt(state){return pix(96,72,['A fish on a dish, its eye white, its 
 const LOOK={
   window:{art:windowArt,
     cap:()=>CH[cur].dark?'Only cloud, black as ink, pressing on the glass. There is no light tonight.':'Bright after more than thirty years. I feel strangely clear-headed.'},
-  dogphotos:{art:dogArt,cap:'Two photographs of the Chao family\u2019s dog. In both it is looking at me, sidelong. <span class="q">\u201cchao family dog\u201d</span>'},
+  dog1:{art:dogArt,cap:'It is looking at me, sidelong.'},
+  dog2:{art:dogTurnArt,cap:'And here it is again, turning its head to look.'},
   chao:{art:chaoArt,cap:()=>'Old Mr. Chao, caught mid-glance. <span class="q">Fears me? Loves me? Means well? Means harm?</span>'},
   children:{art:childrenArt,cap:'The children in the lane, their faces pale. What stays with me is the way they looked at me.'},
   family:{art:familyArt,cap:'My own family, in the corner of the desk. I can hardly meet their eyes.'},
   newspaper:{art:null,html:newsHTML,cap:''},
-  books:{art:null,html:bookHTML,cap:''},
+  history:{html:h=>bookHTML(h,{foot:'An old history, no dates',secret:'eat people',lines:['Benevolence.  Virtue.  Benevolence.','Virtue and benevolence in all things.','The sages teach virtue, and virtue only.','Benevolence, virtue, benevolence, virtue.','Let the people be taught virtue and peace.']})},
+  herbs:{html:h=>bookHTML(h,{foot:'A book of herbs',lines:['Ginger, to warm a cold stomach.','Liquorice root, to sweeten the rest.','Peony root, to quiet the blood.','Boil slowly over a low flame.','Drink it while it is hot.']})},
+  poems:{html:h=>bookHTML(h,{foot:'Old poems, much thumbed',lines:['The river runs east and does not turn.','Wild geese cross the autumn sky.','An old friend pours the last cup.','Rain on the roof, a lamp burning low.','The road home is a thousand miles.']})},
   ho:{art:hoArt,cap:'A sketch of Mr. Ho at his real work.'},
   note:{art:noteArt,cap:'The note Mr. Ho left for me.'}
 };
@@ -501,14 +530,19 @@ function newsHTML(host){
     wrap.querySelector('#npNext').onclick=()=>{i=(i+1)%pages.length;render();};}
   render();host.appendChild(wrap);
 }
-function bookHTML(host){
+// every book can be looked at closely; only one has something between the lines
+function bookHTML(host,b){
   const wrap=document.createElement('div');wrap.className='page book';
-  const lines=['Benevolence.  Virtue.  Benevolence.','Virtue and benevolence in all things.','The sages teach virtue, and virtue only.','Benevolence, virtue, benevolence, virtue.','Let the people be taught virtue and peace.'];
-  wrap.innerHTML='<div style="position:relative">'+lines.map(l=>'<div class="v">'+l+'</div>').join('')+
-    '<div class="between" style="top:15px">eat people</div><div class="between" style="top:75px">eat people</div><div class="between" style="top:135px">eat people</div></div>'+
-    '<div class="pageflip"><span>An old history, no dates</span><button class="ghost" id="bkLook" style="min-height:36px;padding:4px 12px">Look closer</button></div>';
+  wrap.innerHTML='<div id="bkText" style="position:relative">'+b.lines.map(l=>'<div class="v">'+l+'</div>').join('')+'</div>'+
+    '<div class="pageflip"><span id="bkFoot">'+b.foot+'</span><button class="ghost" id="bkLook" style="min-height:36px;padding:4px 12px">Look closer</button></div>';
   host.appendChild(wrap);
-  wrap.querySelector('#bkLook').onclick=()=>{wrap.classList.add('reveal');};
+  wrap.querySelector('#bkLook').onclick=()=>{
+    if(!b.secret){wrap.querySelector('#bkFoot').textContent='Nothing between the lines.';return;}
+    if(wrap.classList.contains('reveal'))return;
+    const t=wrap.querySelector('#bkText'),rows=Math.round(t.offsetHeight/30);   // lines are 30px tall; count them as they wrapped
+    for(let i=1;i<rows;i++){const d=document.createElement('div');d.className='between';d.style.top=(i*30-15)+'px';d.style.left=(i*37%60)+'%';d.textContent=b.secret;t.append(d);}
+    void t.offsetWidth;wrap.classList.add('reveal');
+  };
 }
 function openLook(k){
   const spec=LOOK[k];if(!spec)return;
