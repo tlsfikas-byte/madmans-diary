@@ -1,5 +1,3 @@
-# README
-
 # A Madman’s Diary 狂人日记
 
 A pixel-art browser game adapted from Lu Xun’s 1918 short story.
