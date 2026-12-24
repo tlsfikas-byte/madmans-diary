@@ -20,7 +20,7 @@ header p{margin:0;color:var(--dim);font-size:14px}
 .housing{background:var(--wood);border:3px solid #3d2a1d;border-radius:8px;padding:10px;box-shadow:0 18px 44px rgba(0,0,0,.6),inset 0 0 0 2px #1a120c}
 .stage{position:relative;width:min(100%,calc((100svh - 210px)*4/3));min-width:min(100%,300px);margin:0 auto;aspect-ratio:4/3;background:#000;overflow:hidden;border-radius:3px}
 canvas#scene{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;min-height:47px}
 .bar .info{color:var(--dim);font-size:14px;flex:1 1 180px}
 button{font:inherit;font-weight:600;color:var(--pink);background:var(--paper);border:0;border-bottom:3px solid #a8946a;border-radius:4px;min-height:44px;padding:8px 16px;cursor:pointer}
 button:hover{background:#f4ead0}
@@ -30,29 +30,30 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #5a4636}
 .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:5%}
 .ov[hidden]{display:none}
 #title{background:rgba(7,6,11,.92)}
-#title h2{margin:0 0 6px;font-size:clamp(26px,6vw,44px);line-height:1.04;font-weight:600}
+#title h2{margin:0 0 6px;font-size:clamp(26px,6vw,44px);line-height:1.04;font-weight:600;text-align:center}
 #title h2 .cn{display:block;font-size:.7em;margin-bottom:6px}
-#title p{margin:0 0 18px;color:var(--dim);max-width:30ch}
+#title p{margin:0 auto 18px;color:var(--dim);max-width:30ch}
 /* intro typer */
 #intro{background:#050409;align-items:stretch;justify-items:stretch;padding:0}
 #introInner{align-self:center;max-width:620px;margin:0 auto;padding:7% 8%;text-align:left}
-#typed{font-size:clamp(16px,2.4vw,21px);line-height:1.8;color:#d8caa0;white-space:pre-wrap;min-height:6em}
+#typed{font-size:clamp(16px,2.4vw,21px);line-height:1.8;color:#d8caa0;white-space:pre-wrap}
 #typed .gap{color:#8a2219;letter-spacing:1px}
-#caret{color:#e7b866}
-#introHint{margin-top:22px;color:#6f6680;font-size:14px;opacity:0;transition:opacity .4s}
-#introHint.on{opacity:1}
+#caret{position:absolute;width:.5em;height:1.1em;margin:.2em 0 0 2px;background:#e7b866}
+/* a small blinking arrow: click to go on */
+.next{width:0;height:0;margin:24px 0 0;border:8px solid transparent;border-top:10px solid #b3a88f;border-bottom:0;animation:blink 1.4s steps(2,jump-none) infinite}
+@keyframes blink{from{opacity:1}to{opacity:.2}}
+#introHint{visibility:hidden}
+#introHint.on{visibility:visible}
 /* transition */
 #trans{background:#050409;opacity:0;pointer-events:none;transition:opacity .7s}
 #trans.on{opacity:1;pointer-events:auto}
 #trans h2{font-size:clamp(26px,6vw,46px);font-weight:600}
 #trans h2 .cn{display:block;font-size:.7em;margin-bottom:6px}
 /* end */
-#end{background:rgba(7,6,11,.93)}
+#end{background:#07060b}
 #end h2{font-size:clamp(24px,5vw,40px);margin:0 0 8px}
-#end p{color:var(--dim);margin:0 0 18px;max-width:34ch}
-/* hint strip */
-.hint{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(5,4,9,.85));color:#cdbf9d;font-size:14px;padding:26px 14px 10px;text-align:center;pointer-events:none;transition:opacity .4s}
-.hint[hidden]{display:none}
+#end h2 .cn{display:block;font-size:.7em;margin-bottom:6px}
+#end p{color:var(--dim);text-wrap:balance;margin:0 auto 18px;max-width:34ch}
 /* close-up overlay */
 .look{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(4,3,8,.8)}
 .look[hidden]{display:none}
@@ -67,10 +68,22 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #5a4636}
 .news h3{margin:0 0 4px;font-size:22px;text-align:center;border-bottom:2px solid #2b2118;padding-bottom:6px}
 .news .masth{font-size:12px;text-align:center;color:#6b5843;margin-bottom:8px;letter-spacing:1px}
 .news p{margin:8px 0;font-size:14px;line-height:1.5}
-.book{position:relative;font-size:17px;line-height:30px;color:#2b2118}
-.book .v{letter-spacing:2px}
+.book{max-width:420px;position:relative;font-size:16px;line-height:30px;color:#2b2118}
+.book .v{letter-spacing:.5px}
+.book h3{margin:0 0 8px;font-size:20px;color:#2b2118}
 .book .between{position:absolute;left:0;right:0;color:#8a2219;font-size:13px;line-height:30px;top:15px;opacity:0;transition:opacity 1.2s;pointer-events:none}
 .book.reveal .between{opacity:.92}
+.book.covered .v{opacity:.3}
+.lcap .cn{font-size:1.35em;vertical-align:-.08em}
+.lcap .cn.solo{margin:0;font-size:1.7em}
+.book .cover{position:absolute;inset:0;overflow:hidden;color:#8a2219;font-size:15px;line-height:15px;word-spacing:1px;pointer-events:none}
+.letter{font-size:16px;line-height:1.7}
+.letter p{margin:0 0 10px}
+/* chapter 10: the roof trembles */
+.stage.shake{animation:tremble .16s linear infinite}
+@keyframes tremble{0%{transform:translate(0,0)}25%{transform:translate(-4px,2px)}50%{transform:translate(3px,-3px)}75%{transform:translate(-2px,3px)}}
+.pageflip[hidden]{display:none!important}
+.book .pageflip{justify-content:flex-end}
 .pageflip{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#6b5843;font-size:13px}
 .page button.ghost{color:#2b2118}
 /* fish cutscene */
@@ -78,7 +91,7 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #5a4636}
 #cutArt{width:100%;height:100%}
 #cut canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 #cut.ready{cursor:pointer}
-#cutHint{position:absolute;left:0;right:0;bottom:1.5%;color:#b3a88f;font-size:14px}
+#cutHint{position:absolute;left:50%;bottom:3%;margin:0 0 0 -8px}
 /* diary */
 .diary{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(5,4,8,.82)}
 .diary[hidden]{display:none}
@@ -95,25 +108,26 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #5a4636}
 .dbtns .ghost{color:var(--pink);border-color:#a8946a}
 .dbtns .go{background:var(--pink);color:var(--paper)}
 #dmsg{min-height:1.4em;font-size:14px;color:#8e2418;flex:1 1 140px;text-align:left}
-footer{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 26px;color:#6f6680;font-size:12px}
-@media(prefers-reduced-motion:reduce){#trans,.hint,.book .between{transition:none}#dtext input.bad{animation:none}}
+
+/* small screens: the opening text and the end card fill the screen, or they would be cut off */
+@media(max-width:600px),(max-height:720px){#intro,#end{position:fixed;z-index:15;overflow:auto}#introInner{padding:24px}#cut,#trans{z-index:16}#end{background:#07060b}}
+@media(prefers-reduced-motion:reduce){.stage.shake{animation:none}#trans,.book .between{transition:none}.next{animation:none!important}#dtext input.bad{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <h1><span class="cn">狂人日记</span>A Madman's Diary</h1>
-  <p>After Lu Xun (1918) · chapters 1&ndash;4</p>
+  <p>After Lu Xun (1918)</p>
 </header>
 <div class="cab">
   <div class="housing">
     <div class="stage" id="stage">
       <canvas id="scene" width="192" height="144" aria-label="A study at night: a desk with a diary, a window and bookshelves"></canvas>
-      <div class="hint" id="hint" hidden></div>
 
       <div class="ov" id="title">
         <div>
           <h2><span class="cn">狂人日记</span>A Madman's Diary</h2>
-          <p>Fill in the words the madman left out. Look around the desk to find them.</p>
+          <p>Fill in what the madman left out.</p>
           <button id="begin">Begin</button>
         </div>
       </div>
@@ -121,18 +135,19 @@ footer{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 26px;color:#6f6680
       <div class="ov" id="intro" hidden>
         <div id="introInner">
           <div id="typed"></div>
-          <div id="introHint">click to continue</div>
+          <div id="introHint" class="next"></div>
         </div>
       </div>
 
-      <div class="ov" id="cut" hidden><div id="cutArt" style="height:100%"></div><div id="cutHint">click to take a bite</div></div>
+      <div class="ov" id="cut" hidden><div id="cutArt" style="height:100%"></div><div id="cutHint" class="next"></div></div>
 
       <div class="ov" id="trans"><h2 id="transT"></h2></div>
 
       <div class="ov" id="end" hidden>
         <div>
-          <h2>End of Part One</h2>
-          <p>Chapters 5 to 13 are still to come.</p>
+          <h2><span class="cn">狂人日记</span>A Madman's Diary</h2>
+          <p>The end.</p>
+          <p>Adapted from Lu Xun, &ldquo;A Madman&rsquo;s Diary&rdquo; (1918). The English text is an adaptation written with Claude.</p>
           <button id="again">Play again</button>
         </div>
       </div>
@@ -143,14 +158,13 @@ footer{max-width:1000px;margin:0 auto;padding:0 max(4vw,14px) 26px;color:#6f6680
     </div>
   </div>
 </div>
-<footer>Examine items on the desk, then open the diary and type each missing word. Adapted from Lu Xun, &ldquo;A Madman&rsquo;s Diary&rdquo; (1918).</footer>
 
 <!-- close-up overlay -->
 <div class="look" id="look" hidden role="dialog" aria-modal="true" aria-label="A closer look">
   <div class="lcard">
     <div class="lart" id="lart"></div>
     <div class="lcap" id="lcap"></div>
-    <div class="lbtns" id="lbtns"><button class="ghost" id="lclose">Put it down</button></div>
+    <div class="lbtns" id="lbtns"><button class="ghost" id="lmore" hidden>Look again</button><button class="ghost" id="lclose">Put it down</button></div>
   </div>
 </div>
 
@@ -183,8 +197,7 @@ const CH=[
     moon:{show:"moon",accept:["moon","the moon","moonlight"]},
     dog:{show:"the Chao family's dog",accept:["the chao familys dog","chao family dog","chao familys dog","the dog","dog","chaos dog","chao dog"],contains:"dog"}
   },
-  items:["window","dog1","dog2","family"],
-  hint:"Look to the window. Two photographs sit on the desk."},
+  items:["window","dog1","dog2","family"]},
 
  {n:2,day:'Chapter II',cn:'第二则',dark:true,
   text:"There is no {moon} tonight, and I know that is a bad sign. This morning I went out carefully. Old Mr. Chao looked at me strangely, as though he {feared} me, or meant me {harm}, and seven or eight others put their heads together and spoke of me under their breath. Further on, a knot of children were talking of me too, their faces pale, their {eyes} the same as Mr. Chao's.",
@@ -194,8 +207,7 @@ const CH=[
     harm:{show:"harm",accept:["harm","harmed","hurt","to harm me","harm me"]},
     eyes:{show:"eyes",accept:["eyes","eye","gaze","the eyes"]}
   },
-  items:["window","chao","children","family"],
-  hint:"The window is black tonight. A photograph of Mr. Chao and one of the children sit on the desk."},
+  items:["window","chao","children","family"]},
 
  {n:3,day:'Chapter III',cn:'第三则',dark:true,
   text:"I cannot sleep; a thing must be studied before it is understood. They say that in {wcv} the people fell upon a wicked man, and that some cut out his heart and liver and {ate} them for courage. Tonight I took down the old history and read. It carries no dates, only the words benevolence and virtue written across every page. The longer I looked, the more I saw crowded between every line two other words: {eatpeople}.",
@@ -204,8 +216,7 @@ const CH=[
     ate:{show:"ate",accept:["ate","eat","ate them","devoured","consumed","ate it"]},
     eatpeople:{show:"eat people",accept:["eat people","eat men","eatpeople","eating people","eat human"]}
   },
-  items:["newspaper","history","herbs","poems","family"],
-  hint:"A newspaper lies on the desk. Some of the books on the shelves can be opened."},
+  items:["newspaper","history","herbs","poems","family"]},
 
  {n:4,day:'Chapter IV',cn:'第四则',dark:true,
   text:"At dinner a fish was set before me, its eyes white and hard, its mouth agape. I took a mouthful and could not tell its flesh from {amans}, and brought it all up. Later my brother led in old Mr. Ho to feel my pulse. \u201cRest quietly a few days,\u201d he said. Rest, and grow fat. Mr. Ho is no doctor but an {executioner} under another name, and as he left I heard him tell my brother, low, to be quick about it.",
@@ -214,8 +225,87 @@ const CH=[
     executioner:{show:"executioner",accept:["executioner","an executioner","killer","headsman","the executioner"]}
   },
   cutAfter:"its mouth agape.",   // the opening text pauses here for the fish cutscene
-  items:["ho","note","family"],
-  hint:"A sketch and a note lie on the desk."}
+  items:["ho","note","family"]},
+
+ {n:5,day:'Chapter V',cn:'第五则',dark:true,
+  text:"Even a true doctor would be a man-eater here; their own book of {herbs} sets down plainly that a man's flesh may be {boiled} and eaten. My brother once spoke, as though it were nothing, of families trading their {children} so none need eat its own, and of a good son who feeds his own flesh to a sick parent. He has always been this way.",
+  blanks:{
+    herbs:{show:"herbs",accept:["herbs","herb","herbals","medicine"]},
+    boiled:{show:"boiled",accept:["boiled","boil","cooked","stewed"]},
+    children:{show:"children",accept:["children","child","kids","sons and daughters"]}
+  },
+  items:["herbs","letter","family"]},
+
+ {n:6,day:'Chapter VI',cn:'第六则',dark:true,pitch:true,
+  text:"Pitch dark. I cannot tell if it is day or night. The Chao family's dog has started up again. These people have the fierceness of a {lion}, the timidity of a {rabbit}, the cunning of a {fox}, and the dog's cry tonight is a signal.",
+  blanks:{
+    lion:{show:"lion",accept:["lion","lions","a lion"]},
+    rabbit:{show:"rabbit",accept:["rabbit","rabbits","hare","bunny","a rabbit"]},
+    fox:{show:"fox",accept:["fox","foxes","a fox"]}
+  },
+  items:["lion","rabbit","fox","family"]},
+
+ {n:7,day:'Chapter VII',cn:'第七则',dark:true,
+  text:"They do not mean to kill me outright. They want me to do it myself. The {hyena} eats the dead and grinds even the {bones}, and the dog is its cousin, so no wonder the Chao dog keeps its eye on me. They would have me put a rope about my own neck and spare them the crime. Of all of them it is my {brother} who troubles me most, and I have resolved to speak with him.",
+  blanks:{
+    hyena:{show:"hyena",accept:["hyena","hyenas","hyaena"]},
+    bones:{show:"bones",accept:["bones","bone"]},
+    brother:{show:"brother",accept:["brother","elder brother","older brother","big brother"]}
+  },
+  items:["beasts","family"]},
+
+ {n:8,day:'Chapter VIII',cn:'第八则',dark:true,
+  text:"A young man came by today. \u201cIs it {right},\u201d I asked him, \u201cto eat people?\u201d He smiled and said it had always been done. \u201cIs a thing right because it is {old}?\u201d He would not answer; his face turned {grey}, and he slipped away. He eats people too, I am certain, and has taught his children to do the same.",
+  blanks:{
+    right:{show:"right",accept:["right","correct"]},
+    old:{show:"old",accept:["old","ancient","an old custom"]},
+    grey:{show:"grey",accept:["grey","gray","ashen"]}
+  },
+  items:["youth","card","family"]},
+
+ {n:9,day:'Chapter IX',cn:'第九则',dark:true,
+  text:"Each of them wants to eat a man, and each is afraid of being {eaten}, so they watch one another with the deepest {suspicion}. If only they would give it up, they could work and walk and eat and sleep in peace. But they will not: fathers teach {sons}, friends teach friends, and the thing holds fast.",
+  blanks:{
+    eaten:{show:"eaten",accept:["eaten","ate","devoured"]},
+    suspicion:{show:"suspicion",accept:["suspicion","suspicions","distrust","mistrust"]},
+    sons:{show:"sons",accept:["sons","son","their sons","children"]}
+  },
+  items:["table","copybook","family"]},
+
+ {n:10,day:'Chapter X',cn:'第十则',dark:true,shake:true,
+  text:"Early today I found my brother at the door of the hall and told him everything, from the old legends down to the man at {wcv}: that men have eaten men for thousands of years, and that even now we might change. A crowd gathered, Mr. Chao among them, and the dog. My brother's face turned {black}. \u201cGet out, all of you! What is there to look at in a madman?\u201d The beams of the roof trembled above me, and still I said it: {change}, change from the heart.",
+  blanks:{
+    wcv:{show:"Wolf Cub Village",accept:["wolf cub village","wolf cub","wolfcub village","wolf village"],contains:"wolf cub"},
+    black:{show:"black",accept:["black","dark"]},
+    change:{show:"change",accept:["change","changed"]}
+  },
+  items:["newspaper","crowd","family"]},
+
+ {n:11,day:'Chapter XI',cn:'第十一则',dark:true,
+  text:"My sister died when she was {five}. My brother kept the house in those days. I half believe he mixed her flesh into our {food} and that we ate her without knowing. My mother wept, and my brother told her not to {cry}, perhaps because the guilt was his own. He used to say that a good son cuts a piece from his own body for a sick parent to eat, and no one thought it strange.",
+  blanks:{
+    five:{show:"five",accept:["five","5","five years old"]},
+    food:{show:"food",accept:["food","meal","meals","rice","dinner"]},
+    cry:{show:"cry",accept:["cry","weep","crying"]}
+  },
+  items:["shoe","bowl","family"]},
+
+ {n:12,day:'Chapter XII',cn:'第十二则',dark:true,
+  text:"It has been {years} years. Only now do I see that I have lived all this while in a place where men eat men. My {sister} died while my brother kept the house, and without knowing it I may have eaten her flesh; now it is my {turn}. How can I, with {years2} years of man-eating behind me, look a true man in the face?",
+  blanks:{
+    years:{show:"four thousand",accept:["four thousand","4000","4 000","four thousand years"]},
+    sister:{show:"sister",accept:["sister","little sister","younger sister"]},
+    turn:{show:"turn",accept:["turn","turns"]},
+    years2:{show:"four thousand",accept:["four thousand","4000","4 000","four thousand years"]}
+  },
+  items:["history","mirror","family"]},
+
+ {n:13,day:'Chapter XIII',cn:'第十三则',dark:false,sky:'dawn',
+  text:"Perhaps there are still children who have not yet eaten men. Save the {children}...",
+  blanks:{
+    children:{show:"children",accept:["children","the children","child","kids"]}
+  },
+  items:["family"]}
 ];
 
 /* ============ desk item hotspots (logical 192x144) ============ */
@@ -232,12 +322,23 @@ const HOT={
   herbs:[37,53,14,20],
   poems:[150,31,14,20],
   ho:[132,110,28,28],
-  note:[163,115,24,20]
+  note:[163,115,24,20],
+  letter:[133,111,31,22],
+  lion:[125,107,20,25],rabbit:[147,115,18,17],fox:[168,109,20,23],
+  beasts:[134,111,46,26],
+  youth:[134,107,24,30],card:[163,121,23,15],
+  table:[133,110,30,26],copybook:[168,113,19,23],
+  crowd:[133,109,34,27],
+  shoe:[129,121,24,14],bowl:[160,114,26,19],
+  mirror:[140,105,24,33]
 };
 
 /* ============ state ============ */
 let cur=0, phase='title', hover=null, mx=96, playing=false;
-function resetAll(){cur=0;CH.forEach(c=>{c.vals={};c.done={};c.complete=false});}
+let lx=46, ly=108;        // chapter 6: where the candlelight is
+let steps={};             // how far each changing picture has been looked at
+let ending=false, dust=false;
+function resetAll(){cur=0;steps={};ending=dust=false;$('cut').hidden=true;$('scene').style.transition=$('scene').style.transform='';CH.forEach(c=>{c.vals={};c.done={};c.complete=false});}
 resetAll();
 
 /* ============ pixel room drawing ============ */
@@ -249,9 +350,9 @@ function circle(cx,cy,r,c){for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(
 function shelf(x0,y0,w,h){
   R(x0,y0,w,h,'#2e2017');R(x0+2,y0+2,w-4,h-4,'#14111a');
   for(let sy=y0+2;sy<y0+h-6;sy+=22){let bx=x0+3;
-    while(true){const bw=2+(rnd()*3|0),bh=11+(rnd()*8|0);if(bx+bw>x0+w-3)break;
+    while(true){const bw=2+(rnd()*3|0),bh=11+(ending?5:rnd()*8|0);if(bx+bw>x0+w-3)break;
       const c=BOOK[rnd()*BOOK.length|0];R(bx,sy+20-bh,bw,bh,c);R(bx,sy+20-bh,bw,1,'rgba(255,255,255,.13)');
-      if(rnd()<.3)R(bx,sy+20-bh+3,bw,1,'rgba(230,200,120,.35)');bx+=bw+(rnd()<.12?3:0)}
+      if(rnd()<.3)R(bx,sy+20-bh+3,bw,1,'rgba(230,200,120,.35)');bx+=bw+(rnd()<.12&&!ending?3:0)}
     R(x0+2,sy+20,w-4,2,'#3d2a1d')}}
 // a book that can be opened: wider than the rest, with a paper title slip
 function spine(k,c){const[x,y]=HOT[k];R(x+2,y+1,10,18,'#0d0a0e');R(x+3,y+2,8,17,c);R(x+3,y+2,1,17,'rgba(255,255,255,.25)');R(x+5,y+4,4,8,'#e3d8b8');R(x+6,y+5,2,1,'#4a3d2e');R(x+6,y+7,2,1,'#4a3d2e');R(x+6,y+9,2,1,'#4a3d2e');R(x+4,y+15,7,1,'#c9a24a');}
@@ -266,14 +367,20 @@ function kidsFace(x,y,w,h){const cy=y+(h>>1);R(x+1,cy-3,4,6,'#c7b48f');R(x+w-5,c
 function famFace(x,y,w,h){R(x,y,w,h,'#a89b7a');[[1,3,'#3a3f4a'],[5,2,'#2a2620'],[9,4,'#5a3a34']].forEach(([dx,dy,robe])=>{R(x+dx-1,y+dy+5,4,h-dy-5,robe);R(x+dx-1,y+dy,4,2,'#1c1612');R(x+dx-1,y+dy+2,4,3,'#e6d8b4');R(x+dx,y+dy+3,1,1,'#1c1612');R(x+dx+2,y+dy+3,1,1,'#1c1612');});}
 
 function draw(t){
-  const c=CH[cur];seed=7;
+  const c=CH[cur],has=k=>!ending&&c.items.includes(k),sky=ending?'day':c.sky||(c.dark?'cloud':'moon');seed=7;
   R(0,0,W,Hh,'#1b1924');
   for(let i=0;i<40;i++)R(rnd()*W|0,rnd()*96|0,2+(rnd()*6|0),1,'#201d2b');
   R(0,0,W,4,'#110e17');
   shelf(4,6,54,90);shelf(134,6,54,90);
   // window
   R(62,6,68,66,'#25170e');R(64,8,64,62,'#3a2618');
-  if(!c.dark){
+  if(sky==='dawn'){
+    ['#2a2c4c','#463a5c','#6d4a66','#9a5f66','#c98364','#e8b070'].forEach((k,i)=>R(68,12+i*9,56,9,k));
+    circle(96,58,7,'#f6dfa0');R(76,46,16,2,'#7d5468');R(104,38,14,2,'#7d5468');
+  }else if(sky==='day'){
+    ['#7fa9c9','#93b8d2','#a9c8da','#c3d8de'].forEach((k,i)=>R(68,12+i*14,56,14,k));
+    [[74,22,16],[80,19,8],[100,34,18],[106,31,8],[72,52,12]].forEach(([x,y,w])=>R(x,y,w,3,'#eef3f0'));
+  }else if(sky==='moon'){
     R(68,12,56,54,'#1f2d52');R(68,12,56,20,'#192548');R(68,12,56,8,'#141d3c');
     [[72,16],[84,30],[118,50],[74,44],[96,18]].forEach(([x,y])=>R(x,y,1,1,'#c9cfe0'));
     circle(108,28,8,'#f4eccb');circle(105,26,2,'#ddd3ad');circle(111,31,1,'#ddd3ad');circle(110,24,1,'#e6ddb9');
@@ -286,28 +393,47 @@ function draw(t){
   // desk
   R(0,96,W,48,'#3f281a');R(0,96,W,2,'#5e3d28');R(0,98,W,1,'#2c1c12');
   for(let i=0;i<26;i++)R(rnd()*W|0,100+(rnd()*44|0),6+(rnd()*24|0),1,'#36231a');
-  if(!c.dark){g.fillStyle='rgba(235,230,190,.07)';g.beginPath();g.moveTo(68,66);g.lineTo(124,66);g.lineTo(178,144);g.lineTo(28,144);g.fill();}
-  // ink stone + brush
-  R(14,128,16,8,'#1d1b1c');R(16,130,12,4,'#0d0c10');R(12,122,22,2,'#6b4a2a');R(34,122,4,2,'#111');
+  if(!c.dark){g.fillStyle=sky==='moon'?'rgba(235,230,190,.07)':'rgba(255,214,150,.16)';g.beginPath();g.moveTo(68,66);g.lineTo(124,66);g.lineTo(178,144);g.lineTo(28,144);g.fill();}
+  // ink stone + brush (cleared away at the end)
+  if(c.n<13){R(14,128,16,8,'#1d1b1c');R(16,130,12,4,'#0d0c10');R(12,122,22,2,'#6b4a2a');R(34,122,4,2,'#111');}
   // diary
   R(79,112,40,26,'rgba(0,0,0,.4)');R(77,110,38,25,'#d6c8a2');
   R(75,108,38,25,'#6e1f1c');R(75,108,4,25,'#4a1412');R(75,108,38,1,'#8a2d28');
   R(89,113,18,10,'#d6c8a2');R(91,115,14,1,'#5a4630');R(91,118,10,1,'#5a4630');R(91,121,12,1,'#5a4630');
   // candle (lit when dark)
   R(42,124,10,3,'#5a4a3a');R(44,110,4,14,'#d8cfb4');R(44,110,1,14,'#efe7cf');
-  if(c.dark){const f=reduce?0:((Math.sin(t*.013)+Math.sin(t*.031))>1.1?1:0);R(44,106-f,3,4+f,'#f2a93b');R(45,107-f,1,3+f,'#fff1b0');}
+  if(c.dark&&!c.pitch){const f=reduce?0:((Math.sin(t*.013)+Math.sin(t*.031))>1.1?1:0);R(44,106-f,3,4+f,'#f2a93b');R(45,107-f,1,3+f,'#fff1b0');}
   // family photo (permanent)
   miniPhoto(6,117,16,20,famFace);
   // chapter items
-  if(c.items.includes('dog1')){miniPhoto(138,110,18,24,dogFace);miniPhoto(160,114,16,20,dogFace);}
-  if(c.items.includes('chao')){miniPhoto(140,108,22,28,manFace);}
-  if(c.items.includes('children')){miniPhoto(166,114,18,22,kidsFace);}
-  if(c.items.includes('history')){spine('history','#a03a2a');spine('herbs','#4f7a5c');spine('poems','#4a5f8a');}
-  if(c.items.includes('newspaper')){R(22,108,46,30,'#cdbf97');R(22,108,46,2,'#b4a67e');for(let i=0;i<7;i++)R(26,112+i*3,38,1,'#8a7c5a');R(26,110,20,1,'#3a3122');}
-  if(c.items.includes('ho')){R(135,113,24,25,'rgba(0,0,0,.4)');R(134,112,24,24,'#d8cbaa');R(141,116,4,4,'#2a211a');R(139,120,8,10,'#4a3d2e');R(146,117,5,2,'#2a211a');R(150,114,3,4,'#2a211a');R(149,126,6,5,'#6b5c40');R(148,124,3,3,'#2a211a');R(137,131,18,1,'#6b5c40');}
-  if(c.items.includes('note')){R(166,119,20,15,'rgba(0,0,0,.4)');R(165,117,20,15,'#e3d8b8');R(168,120,8,1,'#4a3d2e');R(168,123,12,1,'#4a3d2e');R(168,126,10,1,'#4a3d2e');R(180,127,3,3,'#9e2a1f');}
+  if(has('dog1')){miniPhoto(138,110,18,24,dogFace);miniPhoto(160,114,16,20,dogFace);}
+  if(has('chao')){miniPhoto(140,108,22,28,manFace);}
+  if(has('children')){miniPhoto(166,114,18,22,kidsFace);}
+  if(has('history'))spine('history','#a03a2a');if(has('herbs'))spine('herbs','#4f7a5c');if(has('poems'))spine('poems','#4a5f8a');
+  if(has('newspaper')){R(22,108,46,30,'#cdbf97');R(22,108,46,2,'#b4a67e');for(let i=0;i<7;i++)R(26,112+i*3,38,1,'#8a7c5a');R(26,110,20,1,'#3a3122');}
+  if(has('ho')){R(135,113,24,25,'rgba(0,0,0,.4)');R(134,112,24,24,'#d8cbaa');R(141,116,4,4,'#2a211a');R(139,120,8,10,'#4a3d2e');R(146,117,5,2,'#2a211a');R(150,114,3,4,'#2a211a');R(149,126,6,5,'#6b5c40');R(148,124,3,3,'#2a211a');R(137,131,18,1,'#6b5c40');}
+  if(has('note')){R(166,119,20,15,'rgba(0,0,0,.4)');R(165,117,20,15,'#e3d8b8');R(168,120,8,1,'#4a3d2e');R(168,123,12,1,'#4a3d2e');R(168,126,10,1,'#4a3d2e');R(180,127,3,3,'#9e2a1f');}
+  if(has('letter')){R(135,113,28,19,'rgba(0,0,0,.4)');R(134,112,28,19,'#e3d8b8');R(134,118,28,1,'#c4b58f');R(134,124,28,1,'#c4b58f');[[137,115,12],[137,120,21],[137,122,18],[137,127,15]].forEach(([x,y,w])=>R(x,y,w,1,'#4a3d2e'));}
+  if(has('lion')){
+    const base=(x,y,w)=>{R(x,y,w,3,'#5a3a20');R(x,y,w,1,'#8a5f36');};
+    base(127,128,16);R(130,119,10,9,'#a87a48');R(128,109,14,12,'#80582f');R(131,111,8,8,'#c79a63');R(132,113,2,1,'#140f0b');R(136,113,2,1,'#140f0b');R(133,116,4,2,'#2e1c0e');
+    base(148,128,15);R(151,120,11,8,'#a87a48');R(149,118,6,6,'#c79a63');R(153,116,8,2,'#80582f');R(150,120,1,1,'#140f0b');
+    base(169,128,17);R(174,119,7,9,'#a87a48');R(181,120,4,8,'#80582f');R(172,112,10,6,'#c79a63');R(172,110,2,2,'#a87a48');R(180,110,2,2,'#a87a48');R(175,118,4,2,'#d9bd8c');R(174,114,2,1,'#140f0b');R(178,114,2,1,'#140f0b');}
+  if(has('beasts')){R(136,114,43,22,'rgba(0,0,0,.4)');R(135,112,43,22,'#5b2a26');R(136,112,41,20,'#d8cbaa');R(156,112,1,20,'#6b5843');R(141,117,9,5,'#4a3d2e');R(138,116,4,3,'#4a3d2e');R(141,122,1,4,'#4a3d2e');R(148,122,1,4,'#4a3d2e');[116,120,124].forEach(y=>R(160,y,13,1,'#6b5843'));}
+  if(has('youth'))miniPhoto(136,109,20,26,manFace);
+  if(has('card')){R(165,123,20,12,'rgba(0,0,0,.4)');R(164,122,20,12,'#e3d8b8');R(165,123,18,1,'#9e2a1f');R(165,132,18,1,'#9e2a1f');R(168,126,12,1,'#4a3d2e');R(170,129,8,1,'#4a3d2e');}
+  if(has('table'))miniPhoto(134,111,28,23,(x,y,w,h)=>{[1,7,13,19].forEach(d=>{R(x+d,y+3,4,5,'#d8c7a2');R(x+d,y+2,4,1,'#1c1612');R(x+d+(d<19?2:0),y+5,2,1,'#1c1612');R(x+d-1,y+8,6,4,'#3a3f4a');});R(x,y+12,w,h-12,'#5a3a26');R(x+8,y+14,8,2,'#d9cfb0');});
+  if(has('copybook')){R(170,115,16,20,'rgba(0,0,0,.4)');R(169,114,16,20,'#33465a');R(171,116,7,9,'#e3d8b8');R(173,118,3,1,'#4a3d2e');R(173,121,3,1,'#4a3d2e');}
+  if(has('crowd'))miniPhoto(134,110,32,24,(x,y,w,h)=>{R(x,y,w,h,'#4a3a2a');[2,9,16,23].forEach(d=>{R(x+d,y+3,4,5,'#cdbb95');R(x+d,y+2,4,1,'#1c1612');R(x+d-1,y+8,6,5,'#59503f');});R(x+12,y+8,6,6,'#1a1410');R(x+13,y+10,1,1,'#efe8d2');R(x+16,y+10,1,1,'#efe8d2');R(x+10,y+14,10,6,'#3a3f4a');R(x+2,y+14,5,4,'#5e4930');});
+  if(has('shoe')){R(131,132,20,2,'rgba(0,0,0,.45)');R(131,125,19,6,'#9e2a1f');R(140,122,9,4,'#9e2a1f');R(142,123,5,2,'#2a100c');R(130,131,20,2,'#d8cbaa');R(134,127,2,2,'#e8a0a0');}
+  if(has('bowl')){R(163,130,20,2,'rgba(0,0,0,.45)');R(162,121,22,4,'#c9c8c0');R(164,125,18,3,'#9aa0a4');R(167,128,12,2,'#6c757c');R(163,118,20,3,'#cfcdc4');R(166,116,14,2,'#e8e4d4');R(171,114,4,2,'#cfcdc4');R(166,123,14,1,'#3d5a80');}
+  if(has('mirror')){R(143,135,18,2,'#6a4a20');R(150,130,4,5,'#6a4a20');circle(152,119,11,'#94692c');circle(152,119,9,'#343e44');R(149,115,6,9,'#bfae8a');R(148,113,8,3,'#17120f');R(150,118,1,1,'#140f0b');R(153,118,1,1,'#140f0b');}
+  if(dust){for(let i=0;i<46;i++){const x=(i*37+11)%W,v=.05+(i%5)*.012;R(x,(t*v+i*29)%Hh|0,i%4?1:2,1,'#a8987c');}}
+  if(ending){g.globalCompositeOperation='lighter';g.fillStyle='rgba(64,52,34,.55)';g.fillRect(0,0,W,Hh);g.globalCompositeOperation='source-over';}
+  // chapter 6: nothing shows outside a small circle of candlelight
+  if(c.pitch){const gr=g.createRadialGradient(lx,ly,5,lx,ly,30);gr.addColorStop(0,'rgba(60,34,8,.12)');gr.addColorStop(.55,'rgba(14,8,6,.5)');gr.addColorStop(1,'rgba(3,3,7,.985)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);}
   // night veil + candle glow
-  if(c.dark){g.fillStyle='rgba(4,4,12,.45)';g.fillRect(0,0,W,Hh);g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(46,108,2,46,108,64);gr.addColorStop(0,'rgba(150,90,30,.3)');gr.addColorStop(1,'rgba(150,90,30,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);g.globalCompositeOperation='source-over';}
+  else if(c.dark){g.fillStyle='rgba(4,4,12,.45)';g.fillRect(0,0,W,Hh);g.globalCompositeOperation='lighter';const gr=g.createRadialGradient(46,108,2,46,108,64);gr.addColorStop(0,'rgba(150,90,30,.3)');gr.addColorStop(1,'rgba(150,90,30,0)');g.fillStyle=gr;g.fillRect(0,0,W,Hh);g.globalCompositeOperation='source-over';}
   // hover highlight
   if(hover&&playing){g.strokeStyle='rgba(255,236,190,.65)';g.lineWidth=1;const[x,y,w,h]=HOT[hover];g.strokeRect(x+.5,y+.5,w-1,h-1);}
 }
@@ -318,9 +444,9 @@ function activeItems(){return [...CH[cur].items,'diary'];}
 function toLogical(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*Hh];}
 function inRect(x,y,[bx,by,bw,bh]){return x>=bx&&x<bx+bw&&y>=by&&y<by+bh;}
 function hit(x,y){for(const k of activeItems())if(inRect(x,y,HOT[k]))return k;return null;}
-cv.addEventListener('pointermove',e=>{if(!playing){cv.style.cursor='default';return;}const[x,y]=toLogical(e);mx=x;hover=hit(x,y);cv.style.cursor=hover?'pointer':'default';});
+cv.addEventListener('pointermove',e=>{if(!playing){cv.style.cursor='default';return;}const[x,y]=toLogical(e);mx=lx=x;ly=y;hover=hit(x,y);cv.style.cursor=hover?'pointer':'default';});
 cv.addEventListener('pointerleave',()=>{hover=null;mx=96;});
-cv.addEventListener('click',e=>{if(!playing)return;const[x,y]=toLogical(e);const k=hit(x,y);if(!k)return;if(k==='diary')openDiary();else openLook(k);});
+cv.addEventListener('click',e=>{if(!playing)return;const[x,y]=toLogical(e);lx=x;ly=y;const k=hit(x,y);if(!k)return;if(k==='diary')openDiary();else openLook(k);});
 
 /* ============ close-ups (pixel art) ============ */
 // pix() paints a small canvas that CSS enlarges with hard edges. A colour can also be a function of x,y.
@@ -342,13 +468,14 @@ function pix(w,h,label,paint){
 // blends a list of colours with a dither pattern; f gives 0 (first colour) to 1 (last)
 const ramp=(cols,f)=>(x,y)=>{const d=[[.1,.6],[.85,.35]][y&1][x&1];return cols[Math.max(0,Math.min(cols.length-1,Math.floor(f(x,y)*(cols.length-1)+d)))];};
 // 5-wide letters, only the ones the drawings use
-const GLYPH={c:[0,0,14,17,16,17,14],h:[16,16,22,25,17,17,17],m:[0,0,26,21,21,21,21],g:[0,0,15,17,17,17,15,1,14],R:[30,17,17,30,20,18,17],M:[17,27,21,21,17,17,17],H:[17,17,17,31,17,17,17],e:[0,0,14,17,31,16,14],s:[0,0,15,16,14,1,30],t:[8,8,30,8,8,9,6],q:[0,0,15,17,17,17,15,1,1],u:[0,0,17,17,17,19,13],i:[4,0,12,4,4,4,14],l:[12,4,4,4,4,4,14],y:[0,0,17,17,17,17,15,1,14],f:[6,9,8,30,8,8,8],o:[0,0,14,17,17,17,14],r:[0,0,22,25,16,16,16],a:[0,0,14,1,15,17,15],w:[0,0,17,17,21,21,10],d:[1,1,15,17,17,17,15],'.':[0,0,0,0,0,12,12]};
+const GLYPH={p:[0,0,30,17,17,17,30,16,16],v:[0,0,17,17,17,10,4],n:[0,0,22,25,17,17,17],b:[16,16,30,17,17,17,30],A:[14,17,17,31,17,17,17],D:[30,17,17,17,17,17,30],c:[0,0,14,17,16,17,14],h:[16,16,22,25,17,17,17],m:[0,0,26,21,21,21,21],g:[0,0,15,17,17,17,15,1,14],R:[30,17,17,30,20,18,17],M:[17,27,21,21,17,17,17],H:[17,17,17,31,17,17,17],e:[0,0,14,17,31,16,14],s:[0,0,15,16,14,1,30],t:[8,8,30,8,8,9,6],q:[0,0,15,17,17,17,15,1,1],u:[0,0,17,17,17,19,13],i:[4,0,12,4,4,4,14],l:[12,4,4,4,4,4,14],y:[0,0,17,17,17,17,15,1,14],f:[6,9,8,30,8,8,8],o:[0,0,14,17,17,17,14],r:[0,0,22,25,16,16,16],a:[0,0,14,1,15,17,15],w:[0,0,17,17,21,21,10],d:[1,1,15,17,17,17,15],'.':[0,0,0,0,0,12,12]};
 const INK='#140f0b';
 
+const textW=t=>[...t].reduce((w,c)=>w+(c===' '?4:6),0);
 // a framed photo; cap, if given, is handwritten on a paper strip under the picture
 function photo(label,paint,cap){const h=cap?108:96;return pix(96,h,label+(cap?'. Written on the photo: '+cap:''),P=>{
   P.rect(0,0,96,h,'#3a2618');P.rect(0,0,96,2,'#6a4630');P.rect(0,0,2,h,'#5a3b27');P.rect(0,h-2,96,2,'#1d120b');P.rect(94,0,2,h,'#25170e');
-  if(cap){P.rect(4,91,88,13,'#d8cbaa');P.rect(4,103,88,1,'#a99a74');P.text(cap,5,93,'#241b15');}
+  if(cap){P.rect(4,91,88,13,'#d8cbaa');P.rect(4,103,88,1,'#a99a74');P.text(cap,Math.floor((97-textW(cap))/2),93,'#241b15');}
   P.rect(6,6,84,84,'#1a110b');P.clip=[8,8,80,80];
   P.rect(8,8,80,80,ramp(['#b3a683','#9a8e72','#857a5f','#655b46'],(x,y)=>Math.hypot(x-48,y-42)/62));
   paint(P);
@@ -417,15 +544,16 @@ function childrenArt(){return photo('Five pale children staring sideways at you'
   kid(33,32,'#4a4a3a','#2e2f26',false);kid(63,30,'#5a3a34','#35211e',true);
   kid(22,58,'#5b3a30','#38231d',true);kid(74,58,'#33465a','#1f2b38',false);kid(48,62,'#4d5744','#2d3428',false);});}
 
-function familyArt(){return photo('A stiff family portrait: mother, brother, the madman and a small sister',P=>{
+function familyArt(all){const n=CH[cur].n,watching=n>=7,gone=n>=11;   // from chapter 7 the brother stares; from 11 the sister is missing
+return photo('A stiff family portrait: mother, brother, the madman and '+(gone?'an empty space where the small sister stood':'a small sister')+(all?'. All of them are staring at you':watching?'. The brother is staring at you':''),P=>{
   P.rect(8,8,80,54,ramp(['#8a7e63','#75694f','#574d3a'],(x,y)=>Math.hypot(x-48,y-36)/50));P.rect(8,62,80,26,'#4a3c2b');P.rect(8,62,80,1,'#2f251a');
   const body=(cx,top,bot,w,a,b)=>P.poly([[cx-w+3,top],[cx+w-3,top],[cx+w,top+6],[cx+w+2,bot],[cx-w-2,bot],[cx-w,top+6]],ramp([a,b],(x,y)=>.45+(x-cx)/(w*2.4)));
-  const head=(cx,cy,rx,ry)=>{P.oval(cx,cy-1,rx+1,ry+1,'#1c1612');P.oval(cx,cy+1,rx,ry,ramp(['#d8c7a2','#bfac86','#94805e'],(x,y)=>.3+(x-cx)/22+(y-cy)/40));
-    P.rect(cx-rx+1,cy-ry,rx*2-1,3,'#1c1612');[-3,3].forEach(d=>{P.oval(cx+d,cy+1,1.5,1,'#6b5a42');P.dot(cx+d,cy+1,INK);});P.line(cx-1,cy+5,cx+2,cy+5,'#6b4636');};
-  body(37,34,82,11,'#3a3f4a','#22262e');P.rect(34,30,6,5,'#94805e');head(37,23,7,8);                     // elder brother
-  body(66,37,82,10,'#59503f','#383126');P.rect(63,33,6,5,'#94805e');head(66,26,7,8);                     // the madman
-  P.rect(12,46,3,38,'#2a1a10');P.rect(12,46,20,2,'#3d2818');body(23,54,86,11,'#5a3a34','#35211e');P.rect(20,50,6,5,'#94805e');P.oval(23,34,4,3,'#1c1612');head(23,43,7,8);P.rect(17,70,13,4,'#bfac86'); // mother, seated
-  body(51,64,86,7,'#7a3a30','#50241e');P.rect(49,60,5,4,'#94805e');P.oval(43,53,2,4,'#1c1612');P.oval(59,53,2,4,'#1c1612');head(51,54,6,7);                                                      // small sister
+  const head=(cx,cy,rx,ry,you)=>{P.oval(cx,cy-1,rx+1,ry+1,'#1c1612');P.oval(cx,cy+1,rx,ry,ramp(['#d8c7a2','#bfac86','#94805e'],(x,y)=>.3+(x-cx)/22+(y-cy)/40));
+    P.rect(cx-rx+1,cy-ry,rx*2-1,3,'#1c1612');[-3,3].forEach(d=>{P.oval(cx+d,cy+1,1.5,1,'#6b5a42');P.dot(cx+d,cy+1,INK);});if(you)[-3,3].forEach(d=>{P.rect(cx+d-1,cy,3,3,'#fbf6e4');P.rect(cx+d-1,cy-1,3,1,INK);P.dot(cx+d,cy+1,INK);});P.line(cx-1,cy+5,cx+2,cy+5,'#6b4636');};
+  body(37,34,82,11,'#3a3f4a','#22262e');P.rect(34,30,6,5,'#94805e');head(37,23,7,8,watching);                     // elder brother
+  body(66,37,82,10,'#59503f','#383126');P.rect(63,33,6,5,'#94805e');head(66,26,7,8,all);                     // the madman
+  P.rect(12,46,3,38,'#2a1a10');P.rect(12,46,20,2,'#3d2818');body(23,54,86,11,'#5a3a34','#35211e');P.rect(20,50,6,5,'#94805e');P.oval(23,34,4,3,'#1c1612');head(23,43,7,8,all);if(n>=11&&!all)[[19,46],[19,49],[27,46],[27,50]].forEach(([x,y])=>P.rect(x,y,1,2,'#e4f1f6'));P.rect(17,70,13,4,'#bfac86'); // mother, seated
+  if(gone){P.oval(51,54,7,8,(x,y)=>(x+y)%2?'#8a7e63':null);P.rect(45,64,13,24,(x,y)=>(x+y)%2?'#6b5a42':null);}else{body(51,64,86,7,'#7a3a30','#50241e');P.rect(49,60,5,4,'#94805e');P.oval(43,53,2,4,'#1c1612');P.oval(59,53,2,4,'#1c1612');head(51,54,6,7);}                                                      // small sister
 });}
 
 function windowArt(){const dark=CH[cur].dark;return pix(96,96,dark?'A window full of black cloud':'A window with a bright full moon',P=>{
@@ -501,31 +629,170 @@ function fishArt(state){return pix(96,72,['A fish on a dish, its eye white, its 
   }
   P.hook=null;});}
 
+/* ---- chapters 5 to 13 ---- */
+// a person for group pictures. look: -1 left, 0 at you, 1 right
+function man(P,cx,cy,o){const sk=o.skin||['#d8c7a2','#bfac86','#94805e'];
+  P.oval(cx,cy+31,16,18,ramp(o.robe,(x,y)=>.4+(x-cx)/28));P.rect(cx-3,cy+11,7,5,sk[2]);P.line(cx-4,cy+16,cx,cy+20,INK);P.line(cx+4,cy+16,cx,cy+20,INK);
+  P.oval(cx,cy-1,10,12,'#1c1612');P.oval(cx,cy+1,9,11,ramp(sk,(x,y)=>.3+(x-cx)/28+(y-cy)/50));
+  P.rect(cx-7,cy-10,15,4,'#1c1612');if(o.cap){P.rect(cx-10,cy-12,21,6,'#15100d');P.rect(cx-10,cy-7,21,1,'#4a4038');}
+  [-4,4].forEach(d=>{P.rect(cx+d-2,cy-1,5,3,'#efe8d2');P.rect(cx+d+(o.look<0?-2:o.look>0?1:-1),cy-1,o.look?2:3,3,INK);P.line(cx+d-2,cy-3,cx+d+2,cy-3,INK);});
+  P.line(cx,cy+2,cx,cy+5,sk[2]);P.line(cx-3,cy+8,cx+3,cy+8,'#6b4636');
+  if(o.beard){P.line(cx-1,cy+7,cx-5,cy+10,'#8d877c');P.line(cx+1,cy+7,cx+5,cy+10,'#8d877c');P.poly([[cx-2,cy+10],[cx+3,cy+10],[cx,cy+20]],'#8d877c');}}
+
+function carving(label,paint){return pix(96,96,label,P=>{
+  P.rect(0,0,96,96,ramp(['#3a2a1c','#22170f','#120c08','#0a0705'],(x,y)=>Math.hypot(x-44,y-44)/60));
+  P.rect(0,84,96,12,'#2c1c12');P.rect(0,84,96,1,'#4a3020');P.oval(48,87,34,4,'#150d08');
+  P.rect(18,78,60,8,'#5a3a20');P.rect(18,78,60,2,'#8a5f36');P.rect(18,85,60,1,'#2a1a0e');
+  paint(P,(cx,cy,r)=>ramp(['#d6a86c','#b07f4a','#855a31','#583a1f'],(x,y)=>.3+(x-cx)/r*.3+(y-cy)/r*.32+((y+(x>>3))%6===0?.18:0)));});}
+const CUT='#2e1c0e';
+function lionArt(){return carving('A carved lion, jaws open',(P,w)=>{
+  P.oval(48,66,20,14,w(44,60,22));P.rect(32,66,9,12,w(34,68,14));P.rect(55,66,9,12,w(58,68,14));[34,37,57,60].forEach(x=>P.line(x,75,x,77,CUT));
+  P.oval(48,37,28,27,w(42,30,34));for(let a=0;a<28;a++){const t=a/28*6.283;P.line(48+Math.cos(t)*19,38+Math.sin(t)*19,48+Math.cos(t+.12)*27,37+Math.sin(t+.12)*26,CUT);}
+  P.oval(33,20,5,5,w(32,18,8));P.oval(63,20,5,5,w(62,18,8));P.oval(48,39,18,18,w(43,34,22));
+  P.line(34,28,44,34,CUT,3);P.line(62,28,52,34,CUT,3);[40,56].forEach(x=>{P.oval(x,36,4,2,'#efe0b8');P.oval(x,36,1,2,INK);});
+  P.poly([[45,34],[51,34],[54,43],[42,43]],w(46,36,14));P.poly([[42,42],[54,42],[48,47]],CUT);
+  P.poly([[37,48],[59,48],[56,58],[40,58]],'#1a0d07');[[39,48],[54,48]].forEach(([x,y])=>P.poly([[x,y],[x+4,y],[x+2,y+6]],'#efe0b8'));[[42,58],[51,58]].forEach(([x,y])=>P.poly([[x,y],[x+4,y],[x+2,y-4]],'#efe0b8'));});}
+function rabbitArt(){return carving('A carved rabbit, crouching with its ears laid flat',(P,w)=>{
+  P.oval(76,62,6,6,w(74,59,8));P.oval(56,64,23,15,w(50,56,26));P.oval(65,68,12,10,w(61,63,14));P.line(56,66,58,60,CUT);P.line(58,60,64,57,CUT);
+  P.oval(66,77,11,3,w(62,75,12));P.oval(33,77,9,3,w(30,75,10));
+  P.line(38,46,64,41,'#855a31',7);P.line(38,43,63,37,'#b07f4a',6);P.line(42,43,60,39,CUT);
+  P.oval(31,56,14,12,w(27,51,16));P.oval(27,53,4,4,'#efe0b8');P.oval(27,53,2,3,INK);P.dot(26,52,'#fff');
+  P.rect(17,57,3,2,CUT);P.line(18,59,20,62,CUT);P.line(20,62,25,62,CUT);[[21,60,10,58],[21,61,10,62]].forEach(a=>P.line(...a,'#d6a86c'));});}
+function foxArt(){return carving('A carved fox, smiling with narrowed eyes',(P,w)=>{
+  P.poly([[60,78],[78,78],[86,62],[80,46],[72,54],[74,64],[62,70]],w(70,58,22));P.poly([[80,46],[86,62],[82,58],[76,52]],'#efe0b8');
+  P.poly([[36,50],[60,50],[68,78],[30,78]],w(42,58,24));P.poly([[42,52],[54,52],[51,74],[45,74]],'#d9bd8c');P.rect(35,74,9,4,w(36,74,9));P.rect(53,74,9,4,w(54,74,9));
+  P.poly([[24,34],[22,8],[42,24]],w(28,16,18));P.poly([[72,34],[74,8],[54,24]],w(66,16,18));P.poly([[27,28],[26,15],[36,24]],CUT);P.poly([[69,28],[70,15],[60,24]],CUT);
+  P.poly([[24,28],[40,20],[56,20],[72,28],[66,44],[51,60],[45,60],[30,44]],w(42,30,28));P.poly([[27,40],[43,45],[47,58],[44,59],[31,46]],'#d9bd8c');P.poly([[69,40],[53,45],[49,58],[52,59],[65,46]],'#d9bd8c');
+  P.line(33,37,44,34,CUT,2);P.line(63,37,52,34,CUT,2);P.rect(39,36,2,2,'#efe0b8');P.rect(56,36,2,2,'#efe0b8');P.oval(48,57,3,2,INK);
+  P.line(41,54,48,62,CUT);P.line(48,62,55,54,CUT);P.line(41,54,38,50,CUT);P.line(55,54,58,50,CUT);});}
+
+function beastsArt(){return pix(128,84,'A book of beasts, open at a drawing of a hyena over a pile of bones. It reads: hyena, eats the dead and grinds the bones',P=>{
+  const ink='#2a211a',wash='#a08f68';paper(P,128,84);P.rect(60,0,8,84,ramp(['#d8cbaa','#a08f68','#d8cbaa'],(x)=>(x-60)/8));P.rect(64,0,1,84,'#6b5843');
+  P.poly([[13,32],[22,22],[34,25],[50,38],[53,50],[40,49],[20,49]],ink);P.poly([[15,33],[23,24],[33,27],[48,39],[51,48],[40,47],[21,47]],(x,y)=>(x*5+y*3)%11<2?ink:wash);
+  for(let i=0;i<7;i++)P.line(19+i*3,24+(i>3?i-3:0),21+i*3,19+(i>3?i-3:0),ink);
+  [[21,47,19,61],[27,47,28,61],[43,47,41,61],[49,47,52,61]].forEach(a=>P.line(...a,ink,3));P.line(52,42,57,52,ink,2);
+  P.oval(14,29,7,6,ink);P.oval(14,29,5,4,wash);P.oval(12,21,2,3,ink);P.oval(18,21,2,3,ink);
+  P.poly([[10,26],[2,29],[3,32],[11,32]],ink);P.poly([[11,34],[4,37],[6,40],[14,37]],ink);[4,7,10].forEach(x=>P.dot(x,33,'#f2ead2'));P.oval(13,28,1,1,'#f2ead2');P.dot(13,28,INK);
+  [[4,46,13,49],[5,62,13,57],[29,62,38,59]].forEach(([a,b,c,d])=>{[[ink,1],['#f2ead2',0]].forEach(([k,r])=>{P.line(a,b,c,d,k,r?3:1);[[a,b],[c,d]].forEach(([x,y])=>{P.oval(x,y-1,r,r,k);P.oval(x,y+1,r,r,k);});});});
+  P.line(3,66,58,66,wash);P.text('hyena',17,71,'#9e2a1f');
+  P.text('eats the',72,12,ink);P.text('dead and',72,26,ink);P.text('grinds',72,40,ink);P.text('the bones',70,54,ink);P.line(70,64,121,64,'#9e2a1f');});}
+
+// 0 smiling, 1 grey, 2 gone
+function youthArt(st){return photo(['A young man, smiling','The young man, his face turned grey','An empty chair where the young man sat'][st],P=>{
+  P.rect(24,44,48,44,'#3a281a');P.rect(24,44,48,2,'#6a4630');P.rect(28,50,40,38,'#55483a');[36,46,56].forEach(x=>P.rect(x,50,3,38,'#3a281a'));
+  if(st===2){P.oval(48,38,17,20,(x,y)=>y<44&&(x+y)%2?'#a89b7a':null);return;}
+  const g=st===1,sk=g?['#b4b3aa','#94938c','#74736e','#565550']:['#e2cfa8','#c9b38c','#a78f69','#80694a'];
+  P.oval(48,99,38,28,ramp(['#5c6d5a','#43523f','#2e3a2c'],(x,y)=>.3+(x-40)/80+(y-80)/60));P.rect(41,60,14,14,sk[2]);P.poly([[39,71],[57,71],[48,82]],'#d8cbaa');P.line(39,71,48,82,INK);P.line(57,71,48,82,INK);
+  P.oval(28,46,3,5,sk[2]);P.oval(68,46,3,5,sk[3]);P.oval(48,42,21,24,'#1c1612');P.oval(48,47,18,21,ramp(sk,(x,y)=>.3+(x-48)/52+(y-46)/100));
+  P.poly([[31,38],[34,26],[62,26],[65,38],[56,33],[46,36],[38,33]],'#1c1612');
+  P.line(35,40,43,g?38:39,INK,2);P.line(53,g?38:39,61,40,INK,2);
+  [40,56].forEach(x=>{P.oval(x,45,4,g?3:2,'#efe8d2');P.oval(x,45,g?1:2,g?1:2,INK);});P.line(48,47,50,54,sk[3]);P.rect(46,55,5,1,sk[3]);
+  if(g){P.line(43,61,53,61,'#3a3936',2);P.dot(32,52,'#e8eef0');P.dot(32,53,'#e8eef0');P.dot(63,42,'#e8eef0');}
+  else{P.line(40,58,43,61,'#6b2f24');P.rect(43,61,11,2,'#efe8d2');P.line(43,63,53,63,'#6b2f24');P.line(43,60,53,60,'#6b2f24');P.line(53,61,57,58,'#6b2f24');}});}
+function cardArt(){return pix(96,56,'A visiting card. It reads: An old custom is a right custom',P=>{
+  paper(P,96,56);P.rect(4,4,88,1,'#9e2a1f');P.rect(4,51,88,1,'#9e2a1f');P.rect(4,4,1,48,'#9e2a1f');P.rect(91,4,1,48,'#9e2a1f');
+  P.text('An old',30,10,'#241b15');P.text('custom is a',16,24,'#241b15');P.text('right custom',12,38,'#241b15');});}
+
+// 0 each watches the next, 1 all watch you
+function tableArt(st){return photo(st?'The same four men at dinner, all staring at you':'Four men at a dinner table, each watching the next',P=>{
+  P.rect(8,8,80,34,ramp(['#7d7158','#655b46','#4a4232'],(x,y)=>Math.hypot(x-48,y-20)/50));
+  [[18,34,['#4a4a3a','#2e2f26'],0],[78,34,['#33465a','#1f2b38'],1],[38,32,['#5a3a34','#35211e'],0],[58,32,['#59503f','#383126'],0]].forEach(([x,y,robe,cap],i)=>man(P,x,y,{robe,cap,look:st?0:x===78?-1:1}));
+  P.oval(48,82,46,18,'#24160d');P.oval(48,80,46,17,ramp(['#7a5034','#5a3a26','#432a1b'],(x,y)=>(x-4)/90+.1));
+  [[20,74],[39,70],[58,70],[77,74]].forEach(([x,y])=>{P.oval(x,y,6,3,'#c9bd98');P.oval(x,y,4,2,'#efe8d2');});
+  P.oval(48,82,15,6,'#8f8768');P.oval(48,81,15,5,'#d9cfb0');P.oval(48,81,11,3,'#7a3a30');P.oval(46,80,6,1,'#a0584a');},st?'suspicion':'');}
+
+function crowdArt(){return photo('A crowd in a doorway: Mr. Chao, a dog, and in front the brother, his face scribbled out in black ink',P=>{
+  P.rect(8,8,80,80,'#2a1d14');P.rect(8,8,80,6,'#5a3a26');P.rect(8,8,5,80,'#5a3a26');P.rect(83,8,5,80,'#5a3a26');
+  [[20,27,['#4a4a3a','#2e2f26'],1],[39,24,['#59503f','#383126'],0],[58,25,['#5a3a34','#35211e'],0],[76,28,['#4d5744','#2d3428'],-1]].forEach(([x,y,robe,look])=>man(P,x,y,{robe,look}));
+  man(P,72,48,{robe:['#40566b','#22303d'],look:-1,cap:1,beard:1});
+  man(P,45,46,{robe:['#3a3f4a','#22262e'],look:0});
+  for(let i=0;i<9;i++){P.line(35+(i*5)%4,37+i*2,55-(i*3)%4,39+i*2,'#0b0908',2);P.line(55-(i*7)%5,36+i*2,36+(i*2)%3,41+i*2,'#0b0908');}P.line(33,35,38,32,'#0b0908');P.line(56,57,60,61,'#0b0908');P.dot(61,63,'#0b0908');   // the madman has inked the face out
+  P.poly([[12,72],[11,58],[20,66]],'#2e2216');P.poly([[29,72],[31,58],[22,66]],'#2e2216');P.oval(21,86,12,10,'#453421');P.oval(21,74,10,9,ramp(['#7a6040','#5e4930','#453421'],(x,y)=>.35+(x-19)/30+(y-72)/30));
+  P.oval(21,79,5,4,'#8a7350');P.oval(21,77,2,1,INK);[-5,5].forEach(d=>{P.rect(20+d,70,4,3,'#efe8d2');P.rect(22+d,70,2,3,INK);});},'must change');}
+
+function shoeArt(){return carvingless('A very small red cloth shoe with a flower sewn on it',P=>{
+  P.oval(48,72,36,5,'#120b07');P.poly([[14,62],[22,48],[38,46],[52,34],[74,32],[82,42],[82,68],[18,68]],ramp(['#c2473a','#9e2a1f','#73190f'],(x,y)=>.2+(x-20)/110+(y-34)/70));
+  P.oval(20,62,9,7,'#9e2a1f');P.poly([[50,38],[72,35],[78,42],[74,48],[56,50]],'#2a100c');P.line(50,37,56,50,'#d9b25a',2);P.line(56,50,76,48,'#d9b25a',2);
+  P.rect(12,68,72,4,'#d8cbaa');P.rect(12,71,72,1,'#8f8768');for(let x=14;x<82;x+=4)P.dot(x,69,'#8f8768');
+  [[34,53],[30,57],[38,57],[31,62],[37,62]].forEach(([x,y])=>P.oval(x,y,2,2,'#e8a0a0'));P.oval(34,58,2,2,'#e7b866');P.line(41,62,47,58,'#5c7a4a',2);
+  P.line(79,58,84,62,'#5a130b');P.dot(60,60,'#d9b25a');
+  P.line(50,16,58,38,'#8f8768');P.rect(5,7,54,14,'#120b07');P.rect(4,5,54,14,'#e3d8b8');P.rect(4,18,54,1,'#a99a74');P.text('age five',8,8,'#241b15');});}
+function carvingless(label,paint){return pix(96,84,label,P=>{P.rect(0,0,96,84,(x,y)=>y%12===0?'#1f130b':((x*3+y*17)%23===0?'#352316':'#2a1b11'));P.oval(48,46,46,38,(x,y)=>(x+y)%2?'#3a2618':null);paint(P);});}
+// 0 covered, 1 lid off
+function bowlArt(st){return carvingless(st?'The bowl with its lid off: rice, and a little meat':'A covered bowl',P=>{
+  P.oval(48,72,30,5,'#120b07');P.poly([[18,42],[78,42],[72,58],[60,69],[36,69],[24,58]],ramp(['#e8e4d4','#c9c8c0','#9aa0a4','#6c757c'],(x,y)=>.15+(x-18)/80+(y-42)/90));P.rect(37,69,23,3,'#8a9298');
+  for(let i=0;i<8;i++){P.line(24+i*6,50,27+i*6,54,'#3d5a80');P.line(27+i*6,54,30+i*6,50,'#3d5a80');}
+  if(!st){P.oval(48,42,32,5,'#5a636a');P.clip=[0,0,96,42];P.oval(48,42,31,17,ramp(['#f0ecdc','#cfcdc4','#a3a8aa','#767f85'],(x,y)=>.2+(x-20)/80+(y-26)/60));P.clip=[0,0,96,84];P.rect(43,21,11,4,'#cfcdc4');P.rect(45,18,7,3,'#f0ecdc');for(let i=0;i<7;i++)P.oval(27+i*7,37,1,1,'#3d5a80');}
+  else{P.oval(48,42,31,6,'#8a9298');P.oval(48,42,28,5,'#efe9d6');P.oval(48,39,20,6,ramp(['#fffaf0','#efe9d6','#d3ccb4'],(x,y)=>.2+(x-30)/50));[[38,36],[47,38],[55,35]].forEach(([x,y])=>{P.oval(x,y,5,2,'#7a3a30');P.oval(x-1,y-1,3,1,'#a86050');});
+    [[36,26],[49,22],[60,27]].forEach(([x,y])=>{for(let i=0;i<14;i++)if(i%3)P.dot(x+Math.round(Math.sin(i/2)*2),y-i,'#8a8478');});}});}
+
+function mirrorArt(){return pix(96,96,'A bronze mirror. A gaunt man with wide eyes looks back',P=>{
+  P.rect(0,0,96,96,'#120c08');P.rect(0,86,96,10,'#2c1c12');P.rect(0,86,96,1,'#4a3020');P.rect(43,84,11,7,'#6a4a20');P.rect(30,89,37,4,'#7a5a2a');
+  P.oval(48,44,41,42,'#3a2810');P.oval(48,44,39,40,ramp(['#c99a4a','#94692c','#5f421a'],(x,y)=>.2+(x-10)/110+(y-4)/140));for(let a=0;a<24;a++)P.dot(48+Math.cos(a/24*6.283)*36,44+Math.sin(a/24*6.283)*37,'#3a2810');
+  P.oval(48,44,33,34,'#1c140a');P.oval(48,44,32,33,ramp(['#4a565c','#343e44','#232b30'],(x,y)=>Math.hypot(x-40,y-34)/44));
+  P.hook=(x,y,c)=>((x-48)/32.3)**2+((y-44)/33.3)**2<=1?c:null;
+  P.oval(48,88,28,20,ramp(['#59503f','#383126'],(x,y)=>.3+(x-30)/50));P.rect(42,64,12,8,'#8a7c60');
+  P.oval(48,38,21,25,'#17120f');[[28,30,22,46],[30,22,24,18],[66,24,73,18],[68,34,74,50],[40,14,36,8],[56,13,61,8]].forEach(a=>P.line(...a,'#17120f',3));
+  P.poly([[33,34],[37,24],[59,24],[63,34],[62,50],[55,66],[48,70],[41,66],[34,50]],ramp(['#dccfae','#bfae8a','#978563','#6d5e44'],(x,y)=>.28+(x-48)/46+(y-44)/90));
+  P.poly([[34,28],[40,20],[46,30]],'#17120f');P.poly([[48,22],[62,26],[57,33]],'#17120f');
+  [41,55].forEach(x=>{P.oval(x,43,6,5,'#6a5a48');P.oval(x,42,5,4,'#f2ead2');P.oval(x,42,1.5,1.5,INK);P.line(x-3,48,x+3,49,'#54452f');});
+  P.line(34,36,44,33,INK,2);P.line(62,36,52,33,INK,2);P.line(48,45,47,54,'#7c6a4c');P.rect(45,55,6,1,'#54452f');P.line(37,54,41,62,'#7c6a4c');P.line(59,54,55,62,'#7c6a4c');P.oval(48,61,4,2,'#3a1a14');
+  P.hook=null;P.line(24,30,36,16,'#7d8a90');P.line(27,33,33,26,'#7d8a90');
+  P.rect(20,74,58,14,'#120c08');P.rect(19,72,58,14,'#e3d8b8');P.rect(19,85,58,1,'#a99a74');P.text('your turn',22,75,'#9e2a1f');});}
+
+function closedArt(){return pix(96,96,'The closed diary, its cover worn. The label reads: A Madman\u2019s Diary',P=>{
+  P.rect(0,0,96,96,ramp(['#4a3626','#33241a','#1f150e'],(x,y)=>Math.hypot(x-48,y-40)/70));
+  P.rect(18,8,66,84,'#0f0a07');P.rect(17,8,64,80,'#c4b58f');for(let y=80;y<88;y+=2)P.rect(17,y,64,1,'#8f8768');for(let x=77;x<81;x+=2)P.rect(x,8,1,80,'#8f8768');
+  P.rect(14,5,64,78,ramp(['#8a2d28','#6e1f1c','#561614'],(x,y)=>.2+(x-14)/110+(y-5)/140+((x*13+y*7)%29===0?.4:0)));P.rect(14,5,9,78,'#4a1412');P.rect(14,5,64,1,'#a8433c');[14,30,46,62,76].forEach(y=>P.rect(17,y,3,2,'#c9a24a'));
+  [[70,76],[74,72],[72,80],[66,80],[75,8],[72,6]].forEach(([x,y])=>P.rect(x,y,3,2,'#8a5a48'));
+  P.rect(25,17,50,42,'#3a100e');P.rect(26,18,48,40,'#e3d8b8');P.rect(30,20,40,1,'#9e2a1f');P.rect(30,55,40,1,'#9e2a1f');
+  P.text('A',47,24,'#241b15');P.text('Madman',29,34,'#241b15');P.dot(65,34,'#241b15');P.dot(65,35,'#241b15');P.text('s',67,34,'#241b15');P.text('Diary',35,45,'#241b15');});}
+
+// A label is at most a word or two; pictures and papers speak for themselves. Clues belong in the picture, not in a caption.
+const tag=(cn,en)=>'<span class="cn'+(en?'':' solo')+'">'+cn+'</span>'+(en||'');
 const LOOK={
-  window:{art:windowArt,
-    cap:()=>CH[cur].dark?'Only cloud, black as ink, pressing on the glass. There is no light tonight.':'Bright after more than thirty years. I feel strangely clear-headed.'},
-  dog1:{art:dogArt,cap:'It is looking at me, sidelong.'},
-  dog2:{art:dogTurnArt,cap:'And here it is again, turning its head to look.'},
-  chao:{art:chaoArt,cap:()=>'Old Mr. Chao, caught mid-glance. <span class="q">Fears me? Loves me? Means well? Means harm?</span>'},
-  children:{art:childrenArt,cap:'The children in the lane, their faces pale. What stays with me is the way they looked at me.'},
-  family:{art:familyArt,cap:'My own family, in the corner of the desk. I can hardly meet their eyes.'},
-  newspaper:{art:null,html:newsHTML,cap:''},
-  history:{html:h=>bookHTML(h,{foot:'An old history, no dates',secret:'eat people',lines:['Benevolence.  Virtue.  Benevolence.','Virtue and benevolence in all things.','The sages teach virtue, and virtue only.','Benevolence, virtue, benevolence, virtue.','Let the people be taught virtue and peace.']})},
-  herbs:{html:h=>bookHTML(h,{foot:'A book of herbs',lines:['Ginger, to warm a cold stomach.','Liquorice root, to sweeten the rest.','Peony root, to quiet the blood.','Boil slowly over a low flame.','Drink it while it is hot.']})},
-  poems:{html:h=>bookHTML(h,{foot:'Old poems, much thumbed',lines:['The river runs east and does not turn.','Wild geese cross the autumn sky.','An old friend pours the last cup.','Rain on the roof, a lamp burning low.','The road home is a thousand miles.']})},
-  ho:{art:hoArt,cap:'A sketch of Mr. Ho at his real work.'},
-  note:{art:noteArt,cap:'The note Mr. Ho left for me.'}
+  window:{art:windowArt},
+  dog1:{art:dogArt},
+  dog2:{art:dogTurnArt},
+  chao:{art:chaoArt,cap:'<span class="q">Fears me? Loves me? Means well? Means harm?</span>'},
+  children:{art:childrenArt,cap:tag('孩子','Children')},
+  family:{art:()=>familyArt(),cap:tag('家','Family')},
+  newspaper:{html:newsHTML},
+  history:{html:h=>bookHTML(h,{cover:CH[cur].n===12,head:CH[cur].n===12?'Four Thousand Years':'',secret:'eat people',lines:['Benevolence.  Virtue.  Benevolence.','Virtue and benevolence in all things.','The sages teach virtue, and virtue only.','Benevolence, virtue, benevolence, virtue.','Let the people be taught virtue and peace.']}),cap:tag('史','History')},
+  herbs:{html:h=>bookHTML(h,{secret:CH[cur].n===5?'man\u2019s flesh, boiled':'',lines:['Ginger, to warm a cold stomach.','Liquorice root, to sweeten the rest.','Peony root, to quiet the blood.','Boil slowly over a low flame.','Drink it while it is hot.']}),cap:tag('本草','Herbs')},
+  poems:{html:h=>bookHTML(h,{lines:['The river runs east and does not turn.','Wild geese cross the autumn sky.','An old friend pours the last cup.','Rain on the roof, a lamp burning low.','The road home is a thousand miles.']}),cap:tag('诗','Poems')},
+  ho:{art:hoArt},
+  note:{art:noteArt},
+  letter:{html:letterHTML},
+  lion:{art:lionArt,cap:tag('狮')},
+  rabbit:{art:rabbitArt,cap:tag('兔')},
+  fox:{art:foxArt,cap:tag('狐')},
+  beasts:{art:beastsArt},
+  youth:{art:youthArt,steps:3,cap:tag('青年','Young man')},
+  card:{art:cardArt},
+  table:{art:tableArt,steps:2},
+  copybook:{html:h=>bookHTML(h,{plain:true,lines:['Fathers teach their sons.','Friends teach their friends.','Eat, or be eaten.','Fathers teach their sons.','Friends teach their friends.']})},
+  crowd:{art:crowdArt},
+  shoe:{art:shoeArt,cap:tag('妹','Sister')},
+  bowl:{art:bowlArt,steps:2,more:'Lift the lid'},
+  mirror:{art:mirrorArt},
+  closed:{art:closedArt}
 };
 
+function letterHTML(host){
+  const w=document.createElement('div');w.className='page letter';
+  w.innerHTML='<p>Younger brother,</p><p>You ask about the lean years. There is little to tell. Families traded their children, so that none need eat its own. A good son will feed his own flesh to a sick parent.</p><p>These are old matters. Eat well, and rest.</p><p style="text-align:right">Your elder brother</p>';
+  host.appendChild(w);
+}
 function newsHTML(host){
   const pages=[
    {h:'THE TOWN CRIER',b:['<p class="masth">Price one cash &middot; All the county\u2019s news</p>','<p>The rains have spared the eastern fields, though the price of rice climbs again at the river market.</p>','<p>A lantern-maker on Bridge Street is sought for debts long unpaid.</p>']},
    {h:'TROUBLE AT WOLF CUB VILLAGE',b:['<p class="masth">From our correspondent</p>','<p>Word comes from Wolf Cub Village that the people fell upon a man they called wicked and beat him to death.</p>','<p>It is said that some among them cut out his heart and liver, and ate them for courage. The magistrate has not been troubled.</p>']},
    {h:'NOTICES',b:['<p class="masth">Public notices</p>','<p>The temple fair is put off until the new moon.</p>','<p>A grey dog, answering to no name, has been seen about the Chao house after dark.</p>']}
   ];
-  let i=1;
+  let i=0;
   const wrap=document.createElement('div');wrap.className='page news';
-  function render(){const p=pages[i];wrap.innerHTML='<h3>'+p.h+'</h3>'+p.b.join('')+'<div class="pageflip"><button class="ghost" id="npPrev" style="min-height:36px;padding:4px 12px">&larr; Prev</button><span>Page '+(i+1)+' of '+pages.length+'</span><button class="ghost" id="npNext" style="min-height:36px;padding:4px 12px">Next &rarr;</button></div>';
+  function render(){const p=pages[i];wrap.innerHTML='<h3>'+p.h+'</h3>'+p.b.join('')+'<div class="pageflip"><button class="ghost" id="npPrev" style="min-height:36px;padding:4px 12px">&larr; Prev</button><span>'+(i+1)+' / '+pages.length+'</span><button class="ghost" id="npNext" style="min-height:36px;padding:4px 12px">Next &rarr;</button></div>';
     wrap.querySelector('#npPrev').onclick=()=>{i=(i+pages.length-1)%pages.length;render();};
     wrap.querySelector('#npNext').onclick=()=>{i=(i+1)%pages.length;render();};}
   render();host.appendChild(wrap);
@@ -533,35 +800,46 @@ function newsHTML(host){
 // every book can be looked at closely; only one has something between the lines
 function bookHTML(host,b){
   const wrap=document.createElement('div');wrap.className='page book';
-  wrap.innerHTML='<div id="bkText" style="position:relative">'+b.lines.map(l=>'<div class="v">'+l+'</div>').join('')+'</div>'+
-    '<div class="pageflip"><span id="bkFoot">'+b.foot+'</span><button class="ghost" id="bkLook" style="min-height:36px;padding:4px 12px">Look closer</button></div>';
+  wrap.innerHTML=(b.head?'<h3>'+b.head+'</h3>':'')+'<div id="bkText" style="position:relative">'+b.lines.map(l=>'<div class="v">'+l+'</div>').join('')+'</div>'+
+    '<div class="pageflip" id="bkFlip"><button class="ghost" id="bkLook" style="min-height:36px;padding:4px 12px">Look closer</button></div>';
   host.appendChild(wrap);
+  if(b.cover){wrap.classList.add('covered');const d=document.createElement('div');d.className='cover';d.textContent=(b.secret+' ').repeat(260);wrap.querySelector('#bkText').append(d);}
+  if(b.plain||b.cover)wrap.querySelector('#bkFlip').hidden=true;
   wrap.querySelector('#bkLook').onclick=()=>{
-    if(!b.secret){wrap.querySelector('#bkFoot').textContent='Nothing between the lines.';return;}
-    if(wrap.classList.contains('reveal'))return;
+    wrap.querySelector('#bkFlip').hidden=true;$('lclose').focus();   // one close look is all there is
+    if(!b.secret)return;
     const t=wrap.querySelector('#bkText'),rows=Math.round(t.offsetHeight/30);   // lines are 30px tall; count them as they wrapped
     for(let i=1;i<rows;i++){const d=document.createElement('div');d.className='between';d.style.top=(i*30-15)+'px';d.style.left=(i*37%60)+'%';d.textContent=b.secret;t.append(d);}
     void t.offsetWidth;wrap.classList.add('reveal');
   };
 }
-function openLook(k){
+let onLook=null;
+function openLook(k,then){
   const spec=LOOK[k];if(!spec)return;
-  const art=$('lart');art.innerHTML='';
-  if(spec.html){spec.html(art);}
-  else if(spec.art){const c=spec.art();c.style.width=c.width*Math.floor(384/c.width)+'px';art.append(c);}
-  const cap=typeof spec.cap==='function'?spec.cap():spec.cap;
-  $('lcap').innerHTML=cap||'';$('lcap').style.display=cap?'block':'none';
-  $('look').hidden=false;$('lclose').focus();
+  const next=()=>{steps[k]=(steps[k]||0)+1;paint();};
+  const paint=()=>{
+    const st=steps[k]||0,more=!!spec.steps&&st<spec.steps-1,art=$('lart');art.innerHTML='';
+    if(spec.html)spec.html(art);
+    else{const c=spec.art(st);c.style.width=c.width*Math.floor(384/c.width)+'px';if(more){c.style.cursor='pointer';c.onclick=next;}art.append(c);}
+    const cap=typeof spec.cap==='function'?spec.cap(st):spec.cap;
+    $('lcap').innerHTML=cap||'';$('look').setAttribute('aria-label',$('lcap').textContent||'A closer look');$('lcap').style.display=cap?'block':'none';
+    $('lmore').textContent=spec.more||'Look again';$('lmore').hidden=!more;if(!more)$('lclose').focus();
+  };
+  $('lmore').onclick=next;onLook=then||null;
+  $('look').hidden=false;paint();$('lclose').focus();
 }
-$('lclose').onclick=()=>{$('look').hidden=true;};
-$('look').addEventListener('click',e=>{if(e.target.id==='look')$('look').hidden=true;});
+function closeLook(){if($('look').hidden)return;$('look').hidden=true;const f=onLook;onLook=null;if(f)f();}
+$('lclose').onclick=closeLook;
+$('look').addEventListener('click',e=>{if(e.target.id==='look')closeLook();});
 
 /* ============ matching ============ */
 function norm(s){return s.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
-function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i,...Array(n).fill(0)]);for(let j=0;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[m][n];}   // two swapped letters count as one slip
 function matches(val,spec){const v=norm(val);if(!v)return false;
   if(spec.contains&&v.includes(spec.contains))return true;
-  for(const a of spec.accept){const na=norm(a);if(v===na)return true;const tol=na.length<=7?1:2;if(lev(v,na)<=tol)return true;if(na.includes(' ')&&(v.includes(na)||na.includes(v))&&Math.abs(v.length-na.length)<=4)return true;}
+  for(const a of spec.accept){const na=norm(a);if(v===na)return true;const tol=na.length<=2||/\d/.test(na)?0:na.length<=7?1:2;   // very short answers and numbers must be exact
+    if(lev(v,na)<=tol)return true;if(na.includes(' ')&&(v.includes(na)||na.includes(v))&&Math.abs(v.length-na.length)<=4)return true;}
   return false;}
 
 /* ============ diary ============ */
@@ -580,37 +858,39 @@ function renderDiary(){
   });
   updateTurn();
 }
-function updateTurn(){const c=CH[cur];$('dwrite').hidden=c.complete;$('dmsg').textContent=c.complete?'The entry is complete.':'';}
+function updateTurn(){const c=CH[cur];$('dwrite').hidden=c.complete;$('dmsg').textContent='';}
 function openDiary(){if(!playing)return;renderDiary();$('diary').hidden=false;const first=inputs().find(i=>!i.readOnly);if(first)first.focus();}
 function closeDiary(){$('diary').hidden=true;}
 function check(){
   const c=CH[cur];if(c.complete)return;
-  let empty=0,wrong=0,solvedNow=0;
+  let wrong=0;
   inputs().forEach(inp=>{if(inp.readOnly)return;const k=inp.dataset.k,v=inp.value.trim();
-    if(!v){empty++;return;}
-    if(matches(v,c.blanks[k])){c.done[k]=true;c.vals[k]=c.blanks[k].show;inp.value=c.blanks[k].show;inp.readOnly=true;inp.classList.add('ok');solvedNow++;}
+    if(!v)return;
+    if(matches(v,c.blanks[k])){c.done[k]=true;c.vals[k]=c.blanks[k].show;inp.value=c.blanks[k].show;inp.readOnly=true;inp.classList.add('ok');}
     else{wrong++;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');}});
   c.complete=inputs().every(i=>i.readOnly);
-  if(c.complete){updateTurn();playing=false;hover=null;setTimeout(turnPage,1500);}   // a moment to see the finished entry
-  else $('dmsg').textContent=wrong?'That is not the word. Look again at the desk.':(solvedNow?'Good. Keep going.':'Some words are still missing. Examine the desk.');
+  if(c.complete){updateTurn();playing=false;hover=null;setTimeout(c.shake?tremble:turnPage,cur===CH.length-1?3000:1500);}   // a moment to see the finished entry
+  else $('dmsg').textContent=wrong?'Not the right word.':'';
 }
 $('dwrite').onclick=()=>check();
 $('dback').onclick=closeDiary;
 $('openD').onclick=openDiary;
 $('diary').addEventListener('click',e=>{if(e.target.id==='diary')closeDiary();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('look').hidden)$('look').hidden=true;else if(!$('diary').hidden)closeDiary();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('look').hidden)closeLook();else if(!$('diary').hidden)closeDiary();}});
 
 /* ============ intro typing ============ */
-let typeTimer=null, introText='', introAt=0, introStop=0, introState='';
+let introDone=null, typeTimer=null, introText='', introAt=0, introStop=0, introState='';
 // introState: 'typing' -> 'pause' -> 'cut' -> 'typing' -> 'done' (pause and cut only when the chapter has cutAfter)
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function paintIntro(caret){$('typed').innerHTML=esc(introText.slice(0,introAt)).replace(/_+/g,m=>'<span class="gap">'+m+'</span>')+(caret?'<span id="caret">\u2588</span>':'');}
+function paintIntro(caret){const h=t=>esc(t).replace(/_+/g,m=>'<span class="gap">'+m+'</span>');
+  $('typed').innerHTML=h(introText.slice(0,introAt))+(caret?'<span id="caret"></span>':'')+'<span style="visibility:hidden">'+h(introText.slice(introAt))+'</span>';}
 function startIntro(){
-  phase='intro';playing=false;$('hint').hidden=true;$('openD').hidden=true;
+  phase='intro';playing=false;$('openD').hidden=true;
   const c=CH[cur];
   // blanks are shown as underscores
   introText='';c.text.split(/\{(\w+)\}/).forEach((part,i)=>{introText+=(i%2===0)?part:'_'.repeat(Math.max(5,c.blanks[part].show.length));});
-  introAt=0;$('introHint').classList.remove('on');$('intro').hidden=false;
+  $('info').textContent=c.day+' · '+(cur+1)+' of 13';
+  introDone=enterRoom;introAt=0;$('introHint').classList.remove('on');$('intro').hidden=false;
   typeTo(c.cutAfter?introText.indexOf(c.cutAfter)+c.cutAfter.length:introText.length);
 }
 function typeTo(stop){
@@ -625,7 +905,7 @@ function reachStop(){
 }
 $('intro').addEventListener('click',()=>{
   if(introState==='typing')reachStop();   // skip the typing
-  else if(introState==='done')enterRoom();
+  else if(introState==='done')introDone();
 });
 
 /* ============ fish cutscene (chapter 4) ============ */
@@ -634,29 +914,50 @@ function showCut(step){cutStep=step;$('cutArt').replaceChildren(fishArt(step));$
 function startCut(){introState='cut';showCut(0);$('cut').hidden=false;}
 function endCut(){$('cut').hidden=true;typeTo(introText.length);}
 $('cut').addEventListener('click',()=>{
-  if(cutStep!==0)return;
+  if(ending||cutStep!==0)return;
   showCut(1);
   setTimeout(()=>{showCut(2);setTimeout(endCut,2600);},1300);
 });
 
 function enterRoom(){
-  $('intro').hidden=true;phase='room';playing=true;hover=null;
-  $('hint').textContent=CH[cur].hint;$('hint').hidden=false;
+  $('intro').hidden=true;phase='room';playing=true;hover=null;lx=46;ly=108;
   $('openD').hidden=false;
   $('info').textContent=CH[cur].day+' · '+(cur+1)+' of 13';
-  setTimeout(()=>{if(phase==='room')$('hint').style.opacity='0';},4200);
-  $('hint').style.opacity='1';
 }
 
 /* ============ transitions ============ */
 function turnPage(){
   $('diary').hidden=true;playing=false;phase='trans';
   const tr=$('trans');
-  if(cur>=CH.length-1){$('transT').textContent='';tr.classList.add('on');
-    setTimeout(()=>{$('end').hidden=false;tr.classList.remove('on');$('again').focus();},reduce?300:1000);return;}
+  if(cur>=CH.length-1){startEnding();return;}
   const n=CH[cur+1];$('transT').innerHTML='<span class="cn">'+n.cn+'</span>'+n.day;
   tr.classList.add('on');
   setTimeout(()=>{cur++;tr.classList.remove('on');startIntro();},reduce?300:1700);
+}
+
+// chapter 10: the beams shake, then the page turns
+function tremble(){
+  $('diary').hidden=true;dust=true;$('stage').classList.add('shake');
+  setTimeout(()=>{$('stage').classList.remove('shake');turnPage();setTimeout(()=>{dust=false;},1000);},2200);
+}
+
+/* ============ the ending: the closed diary ============ */
+const ENDNOTE='You came to visit an old friend who had been ill.\n\nHis brother met you at the door, smiling.\n\n\u201cHe recovered some time ago,\u201d he said, \u201cand has gone away to take up an official post.\u201d\n\nHe gave you the diary to keep.';
+function fade(text,ms,then){const tr=$('trans');$('transT').textContent=text;tr.classList.add('on');setTimeout(()=>{then();tr.classList.remove('on');},ms);}
+function startEnding(){
+  $('openD').hidden=true;$('info').textContent='';phase='ending';
+  fade('',2200,()=>{ending=true;setTimeout(endNote,4000);});          // the study again, by day
+}
+function endNote(){
+  introText=ENDNOTE;introAt=0;introDone=()=>{$('intro').hidden=true;setTimeout(()=>openLook('closed',lastLook),900);};
+  $('typed').textContent='';$('introHint').classList.remove('on');$('intro').hidden=false;typeTo(introText.length);
+}
+function lastLook(){                                                  // move in on the family photo; then all their eyes turn to you
+  const show=all=>{const c=familyArt(all);c.style.objectFit='contain';$('cutArt').replaceChildren(c);};
+  cv.style.transformOrigin='0 0';cv.style.transition=reduce?'none':'transform 3s ease-in';cv.style.transform='translate(-1%,-567%) scale(7)';
+  setTimeout(()=>fade('',900,()=>{show(false);$('cutHint').hidden=true;$('cut').classList.remove('ready');$('cut').hidden=false;}),reduce?300:2600);
+  setTimeout(()=>show(true),6600);
+  setTimeout(()=>fade('',1200,()=>{$('cut').hidden=true;$('end').hidden=false;$('again').focus();}),9600);
 }
 
 /* ============ boot ============ */
