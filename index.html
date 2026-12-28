@@ -22,6 +22,8 @@ header p{margin:0;color:var(--dim);font-size:14px}
 canvas#scene{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;min-height:47px}
 .bar .info{color:var(--dim);font-size:14px;flex:1 1 180px}
+.dev .info::after{content:' · Dev mode'}
+.dev .info:empty::after{content:'Dev mode'}
 button{font:inherit;font-weight:600;color:var(--pink);background:var(--paper);border:0;border-bottom:3px solid #a8946a;border-radius:4px;min-height:44px;padding:8px 16px;cursor:pointer}
 button:hover{background:#f4ead0}
 button:focus-visible,input:focus-visible{outline:3px solid #e7b866;outline-offset:2px}
@@ -340,6 +342,8 @@ let steps={};             // how far each changing picture has been looked at
 let ending=false, dust=false;
 function resetAll(){cur=0;steps={};ending=dust=false;$('cut').hidden=true;$('scene').style.transition=$('scene').style.transform='';CH.forEach(c=>{c.vals={};c.done={};c.complete=false});}
 resetAll();
+let timers=[];           // the story's pending moments, so a dev-mode jump can cancel them
+function later(f,ms){timers.push(setTimeout(f,ms));}
 
 /* ============ pixel room drawing ============ */
 const W=192,Hh=144,cv=$('scene'),g=cv.getContext('2d');
@@ -869,7 +873,7 @@ function check(){
     if(matches(v,c.blanks[k])){c.done[k]=true;c.vals[k]=c.blanks[k].show;inp.value=c.blanks[k].show;inp.readOnly=true;inp.classList.add('ok');}
     else{wrong++;inp.classList.remove('bad');void inp.offsetWidth;inp.classList.add('bad');}});
   c.complete=inputs().every(i=>i.readOnly);
-  if(c.complete){updateTurn();playing=false;hover=null;setTimeout(c.shake?tremble:turnPage,cur===CH.length-1?3000:1500);}   // a moment to see the finished entry
+  if(c.complete){updateTurn();playing=false;hover=null;later(c.shake?tremble:turnPage,cur===CH.length-1?3000:1500);}   // a moment to see the finished entry
   else $('dmsg').textContent=wrong?'Not the right word.':'';
 }
 $('dwrite').onclick=()=>check();
@@ -916,7 +920,7 @@ function endCut(){$('cut').hidden=true;typeTo(introText.length);}
 $('cut').addEventListener('click',()=>{
   if(ending||cutStep!==0)return;
   showCut(1);
-  setTimeout(()=>{showCut(2);setTimeout(endCut,2600);},1300);
+  later(()=>{showCut(2);later(endCut,2600);},1300);
 });
 
 function enterRoom(){
@@ -932,33 +936,57 @@ function turnPage(){
   if(cur>=CH.length-1){startEnding();return;}
   const n=CH[cur+1];$('transT').innerHTML='<span class="cn">'+n.cn+'</span>'+n.day;
   tr.classList.add('on');
-  setTimeout(()=>{cur++;tr.classList.remove('on');startIntro();},reduce?300:1700);
+  later(()=>{cur++;tr.classList.remove('on');startIntro();},reduce?300:1700);
 }
 
 // chapter 10: the beams shake, then the page turns
 function tremble(){
   $('diary').hidden=true;dust=true;$('stage').classList.add('shake');
-  setTimeout(()=>{$('stage').classList.remove('shake');turnPage();setTimeout(()=>{dust=false;},1000);},2200);
+  later(()=>{$('stage').classList.remove('shake');turnPage();later(()=>{dust=false;},1000);},2200);
 }
 
 /* ============ the ending: the closed diary ============ */
 const ENDNOTE='You came to visit an old friend who had been ill.\n\nHis brother met you at the door, smiling.\n\n\u201cHe recovered some time ago,\u201d he said, \u201cand has gone away to take up an official post.\u201d\n\nHe gave you the diary to keep.';
-function fade(text,ms,then){const tr=$('trans');$('transT').textContent=text;tr.classList.add('on');setTimeout(()=>{then();tr.classList.remove('on');},ms);}
+function fade(text,ms,then){const tr=$('trans');$('transT').textContent=text;tr.classList.add('on');later(()=>{then();tr.classList.remove('on');},ms);}
 function startEnding(){
   $('openD').hidden=true;$('info').textContent='';phase='ending';
-  fade('',2200,()=>{ending=true;setTimeout(endNote,4000);});          // the study again, by day
+  fade('',2200,()=>{ending=true;later(endNote,4000);});          // the study again, by day
 }
 function endNote(){
-  introText=ENDNOTE;introAt=0;introDone=()=>{$('intro').hidden=true;setTimeout(()=>openLook('closed',lastLook),900);};
+  introText=ENDNOTE;introAt=0;introDone=()=>{$('intro').hidden=true;later(()=>openLook('closed',lastLook),900);};
   $('typed').textContent='';$('introHint').classList.remove('on');$('intro').hidden=false;typeTo(introText.length);
 }
 function lastLook(){                                                  // move in on the family photo; then all their eyes turn to you
   const show=all=>{const c=familyArt(all);c.style.objectFit='contain';$('cutArt').replaceChildren(c);};
   cv.style.transformOrigin='0 0';cv.style.transition=reduce?'none':'transform 3s ease-in';cv.style.transform='translate(-1%,-567%) scale(7)';
-  setTimeout(()=>fade('',900,()=>{show(false);$('cutHint').hidden=true;$('cut').classList.remove('ready');$('cut').hidden=false;}),reduce?300:2600);
-  setTimeout(()=>show(true),6600);
-  setTimeout(()=>fade('',1200,()=>{$('cut').hidden=true;$('end').hidden=false;$('again').focus();}),9600);
+  later(()=>fade('',900,()=>{show(false);$('cutHint').hidden=true;$('cut').classList.remove('ready');$('cut').hidden=false;}),reduce?300:2600);
+  later(()=>show(true),6600);
+  later(()=>fade('',1200,()=>{$('cut').hidden=true;$('end').hidden=false;$('again').focus();}),9600);
 }
+
+/* ============ dev mode: Ctrl+M on/off, left/right change chapter ============ */
+let dev=false;
+function jumpTo(n){                       // 0-12 are the chapters, 13 is the ending
+  timers.forEach(clearTimeout);timers=[];clearTimeout(typeTimer);
+  document.activeElement.blur();onLook=null;
+  ['title','intro','cut','end','look','diary'].forEach(id=>{$(id).hidden=true;});
+  $('trans').classList.remove('on');$('stage').classList.remove('shake');
+  cv.style.transition=cv.style.transform='';
+  ending=dust=playing=false;hover=null;steps={};
+  cur=Math.min(n,CH.length-1);
+  if(n>=CH.length){startEnding();return;}
+  const c=CH[n];c.vals={};c.done={};c.complete=false;
+  startIntro();
+}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&!e.metaKey&&!e.altKey&&e.code==='KeyM'){e.preventDefault();if(!e.repeat){dev=!dev;document.body.classList.toggle('dev',dev);}return;}
+  if(!dev||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;
+  const t=e.target;if(t.tagName==='INPUT'&&!t.readOnly&&t.value)return;   // arrows still move inside a word being typed
+  e.preventDefault();
+  const at=!$('title').hidden?-1:phase==='ending'?CH.length:cur,to=at+d;
+  if(to>=0&&to<=CH.length)jumpTo(to);
+});
 
 /* ============ boot ============ */
 $('begin').onclick=()=>{$('title').hidden=true;startIntro();};
