@@ -179,39 +179,45 @@ const CH=[
   items:["card"]},
 
  {n:9,day:'Chapter IX',cn:'第九则',dark:true,
-  text:"Each of them wants to eat a man, and each is afraid of being {eaten}, so they watch one another with the deepest suspicion. If only they would give it up, they could work and walk and eat and sleep in peace. But they will not: fathers teach {sons}, friends teach friends, and the thing holds fast.",
+  text:"Each of them wants to {eat} a man, and each is afraid of being {eaten}, so they watch one another with the deepest suspicion. If only they would give it up, they could work and walk and eat and sleep in peace. But they will not: {fathers} teach {sons}, friends teach friends, and the thing holds fast.",
   blanks:{
+    eat:{show:"eat",accept:["eat","devour"]},
     eaten:{show:"eaten",accept:["eaten","ate","devoured"]},
+    fathers:{show:"fathers",accept:["fathers","father","parents","dads"]},
     sons:{show:"sons",accept:["sons","son","their sons","children"]}
   },
   items:["copybook"]},
 
  {n:10,day:'Chapter X',cn:'第十则',dark:true,shake:true,
-  text:"Early today I found my brother at the door of the hall and told him everything, from the old legends down to the man at Wolf Cub Village: that men have eaten men for thousands of years, and that even now we might change. A crowd gathered, Mr. Chao among them, and the dog. My brother's face turned black. \u201cGet out, all of you! What is there to look at in a {madman}?\u201d The beams of the roof trembled above me, and still I said it: \u201cYou should {change} at once, {change2} from the bottom of your hearts!\u201d",
+  text:"Early today I found my brother at the door of the hall and told him everything, from the old legends down to the man at Wolf Cub Village: that men have eaten men for thousands of years, and that even now we might {change3}. A crowd gathered, Mr. Chao among them, and the dog. My brother's face turned black. \u201cGet out, all of you! What is there to look at in a {madman}?\u201d The beams of the roof trembled above me, and still I said it: \u201cYou should {change} at once, {change2} from the bottom of your hearts!\u201d",
   blanks:{
     madman:{show:"madman",accept:["madman","mad man","lunatic"]},
     change:{show:"change",accept:["change","changed"]},
-    change2:{show:"change",accept:["change","changed"]}
+    change2:{show:"change",accept:["change","changed"]},
+    change3:{show:"change",accept:["change","changed"]}
   },
   items:["crowd"]},
 
  {n:11,day:'Chapter XI',cn:'第十一则',dark:true,
-  text:"My sister died when she was five. My brother kept the house in those days. I half believe he mixed her {flesh} into our food and that we ate her without knowing. My {mother} wept, and my brother told her not to {cry}, perhaps because the guilt was his own. He used to say that a good son cuts a piece from his own body for a sick parent to eat, and no one thought it strange.",
+  text:"My sister died when she was five. My brother kept the house in those days. I half believe he mixed her {flesh} into our food and that we ate her without knowing. My {mother} {wept}, and my brother told {her} not to {cry}, perhaps because the guilt was his own. He used to say that a good son cuts a piece from his own body for a sick parent to eat, and no one thought it strange.",
   blanks:{
     flesh:{show:"flesh",accept:["flesh","meat"]},
     mother:{show:"mother",accept:["mother","mom","mum","mama"]},
+    wept:{show:"wept",accept:["wept","cried","weeped"]},
+    her:{show:"her",accept:["her"]},
     cry:{show:"cry",accept:["cry","weep","crying"]}
   },
   cutAfter:"in those days.",   // the opening text pauses here for the bowl cutscene
   items:["bowl"]},
 
  {n:12,day:'Chapter XII',cn:'第十二则',dark:true,
-  text:"It has been {years} years. Only now do I see that I have lived all this while in a place where men {eat} men. My {sister} died while my {brother} kept the house, and without knowing it I may have eaten her flesh; now it is {my} turn. How can I, with {years2} years of {maneating} behind me, look a true man in the face?",
+  text:"It has been {years} years. Only now do I see that I have lived all this while in a place where men {eat} men. My {sister} died while my {brother} kept the house, and without knowing it I may have eaten {her} flesh; now it is {my} turn. How can I, with {years2} years of {maneating} behind me, look a true man in the face?",
   blanks:{
     years:{show:"four thousand",accept:["four thousand","4000","4 000","four thousand years"]},
     eat:{show:"eat",accept:["eat"]},
     sister:{show:"sister",accept:["sister","little sister","younger sister"]},
     brother:{show:"brother",accept:["brother","elder brother","older brother","big brother"]},
+    her:{show:"her",accept:["her"]},
     my:{show:"my",accept:["my"]},
     maneating:{show:"man-eating",accept:["man eating","maneating","eating men","cannibalism"]},
     years2:{show:"four thousand",accept:["four thousand","4000","4 000","four thousand years"]}
@@ -413,7 +419,7 @@ const I={
  newspaper:{w:92,h:110,ds:0.28,art:P=>{sheet(P,0,0,89,107);P.cnv('越铎日报',79,14,13.5,'#a23b2c',{min:5});P.rect(70.5,4,.8,99,'#3a2c20');P.rect(4,4,64,.8,'#3a2c20');if(!P.lo){P.text('The Yue Bell',37,12,11,INK,{w:600});}else P.rect(14,9,46,4,INK);P.rect(4,20,64,.8,'#3a2c20');
   P.rect(6,25,30,24,'#6b5c44');P.hook=sepia;P.rect(7,26,28,22,'#a99872');P.poly([[7,44],[14,36],[21,41],[29,33],[35,40],[35,48],[7,48]],'#574d3a');P.rect(12,37,7,7,'#3d3122');P.poly([[10,37],[15.5,32],[21,37]],'#2b2118');P.hook=null;words(P,40,27,27,6,4.4);P.rect(4,54,64,.6,'#8d7d5a');P.rect(35.6,57,.6,44,'#8d7d5a');words(P,6,60,27,10,4.4);words(P,39,60,27,10,4.4);P.line(0,53,89,53,'#c3b48a',.6);}},
  crowd:{w:104,h:84,ds:0.29,art:P=>print(P,104,84,{sepia:1},(cx,b)=>{P.rect(0,0,104,90,'#5b4a35');P.rect(12,6,78,80,'#2a2018');P.rect(8,4,5,84,'#80623f');P.rect(89,4,5,84,'#80623f');[[24,24,RB.brown,1],[42,20,RB.grey,1],[61,20,RB.green,-1],[79,24,RB.black,-1]].forEach(([x,y,c,l])=>{robe(P,x,y+11,90,12,c);head(P,x,y,9.5,{look:l,wide:1,smile:-.4,brow:.5,cheek:0});});robe(P,76,56,96,14,RB.blue);head(P,76,44,10.5,{kind:'cap',look:-1,wide:1,beard:1,white:1,smile:-.5,brow:.6,cheek:0});robe(P,46,56,96,16,RB.black);head(P,46,42,12,{wide:1,smile:-.7,brow:.9,cheek:0,skin:['#e3c79c','#e3c79c','#cfae82','#94704f']});[-1,1].forEach(d=>{P.oval(46+d*4.3,43,2.7,1.9,'#f6efd9');P.oval(46+d*4.3,43.2,1.2,1.5,INK);P.line(46+d*1.4,42,46+d*7.4,39.6,INK,1);});dogHead(P,21,68,9,0);})},
- bowl:{w:100,h:84,ds:0.26,art:P=>{P.oval(50,79,34,4.5,'#120c08');P.rect(36,72,28,7,'#8b98a6');P.blob([[8,38],[50,42],[92,38],[84,58],[68,73],[32,73],[16,58]],lit(['#f4f2ea','#d8dbdb','#aeb7bf','#7d8a98'],36,46,56));for(let x=16;x<84;x+=8){P.arc(x+4,56,3.6,3,180,360,'#3d5a80',1.2);}P.path([[14,49],[50,53],[86,49]],'#3d5a80',1);P.oval(50,38,43,6,'#8b98a6');P.blob([[9,37],[20,22],[50,14],[80,22],[91,37],[50,42]],lit(['#fbf9f0','#dfe1df','#b7bfc6','#8894a1'],36,22,54));P.oval(50,13,8,3,'#b7bfc6');P.rect(45,7,10,6,'#dfe1df');P.oval(50,7,6.4,2.4,'#fbf9f0');[[24,29],[38,24],[62,24],[76,29]].forEach(([x,y])=>{P.oval(x,y,3,2.4,'#3d5a80');P.oval(x,y,1,.8,'#dfe1df');});P.path([[13,35],[50,38.6],[87,35]],'#3d5a80',1);}},
+ bowl:{w:100,h:84,ds:0.26,art:P=>{P.oval(50,79,34,4.5,'#120c08');P.rect(36,72,28,7,'#8b98a6');P.blob([[8,38],[50,42],[92,38],[84,58],[68,73],[32,73],[16,58]],lit(['#f4f2ea','#d8dbdb','#aeb7bf','#7d8a98'],36,46,56));for(let x=22;x<80;x+=8)P.arc(x,60.8-Math.abs(x-50)/9,3.6,3,180,360,'#3d5a80',1.2);P.path([[14,49],[50,53],[86,49]],'#3d5a80',1);P.oval(50,38,43,6,'#8b98a6');P.blob([[9,37],[20,22],[50,14],[80,22],[91,37],[50,42]],lit(['#fbf9f0','#dfe1df','#b7bfc6','#8894a1'],36,22,54));P.oval(50,13,8,3,'#b7bfc6');P.rect(45,7,10,6,'#dfe1df');P.oval(50,7,6.4,2.4,'#fbf9f0');[[24,29],[38,24],[62,24],[76,29]].forEach(([x,y])=>{P.oval(x,y,3,2.4,'#3d5a80');P.oval(x,y,1,.8,'#dfe1df');});P.path([[13,35],[50,38.6],[87,35]],'#3d5a80',1);}},
  family:{w:110,h:100,ds:.25,art:P=>familyPaint(P)}
 };
 
